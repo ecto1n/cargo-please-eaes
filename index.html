@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТОВАРЫ, ПОЖАЛУЙСТА // Пост ЕАЭС и Союзного государства (Тема 15)</title>
+  <meta property="og:title" content="ТОВАРЫ, ПОЖАЛУЙСТА // Пост ЕАЭС и Союзного государства (Тема 15)" />
+  <meta property="og:description" content="Интерактив в стиле Papers, Please по Теме 15 интеграционного права: свобода передвижения товаров, техрегламенты ЕАС, исключения ст. 29, Союзное государство." />
+  <meta property="og:image" content="https://ecto1n.github.io/cargo-please-eaes/booth.jpg" />
+  <meta name="theme-color" content="#141612" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #141612;
+      color: #e9e4d7;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pp-app {
+      --pp-bg: #141612;
+      --pp-desk: #1c1f1a;
+      --pp-desk-2: #242821;
+      --pp-steel: #363c32;
+      --pp-paper: #ebe2cd;
+      --pp-paper-2: #e1d5ba;
+      --pp-paper-ink: #1e1d19;
+      --pp-paper-muted: #5b5546;
+      --pp-ink: #e9e4d7;
+      --pp-muted: #9b9a8d;
+      --pp-line: rgba(233, 228, 215, 0.12);
+      --pp-line-strong: rgba(233, 228, 215, 0.24);
+      --pp-amber: #d99b43;
+      --pp-green: #2c8c62;
+      --pp-stamp-ok: #1b6b48;
+      --pp-red: #b93838;
+      --pp-stamp-no: #9f2323;
+      --pp-citation-bg: #e7c2bd;
+      --pp-citation-ink: #381616;
+
+      min-height: 100%;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% 0%, rgba(217, 155, 67, 0.08), transparent 60%),
+        var(--pp-bg);
+      color: var(--pp-ink);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Tactile archival grain */
+    .pp-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .pp-mono {
+      font-family: ui-monospace, 'Cascadia Mono', 'Courier New', Consolas, monospace;
+    }
+
+    .pp-display {
+      font-family: Impact, 'Arial Narrow', 'Segoe UI Black', sans-serif;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    /* Steel Booth Topbar */
+    .pp-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(20, 22, 18, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #2e332a;
+    }
+
+    .pp-hazard-strip {
+      height: 4px;
+      background: repeating-linear-gradient(
+        -55deg,
+        #d99b43 0px,
+        #d99b43 10px,
+        #1e211b 10px,
+        #1e211b 20px
+      );
+      opacity: 0.72;
+    }
+
+    /* Equalizer for Post Ambient */
+    .pp-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+      width: 13px;
+    }
+    .pp-eq span {
+      display: block;
+      width: 3px;
+      height: 3px;
+      background: var(--pp-amber);
+    }
+    .pp-eq.on span:nth-child(1) { animation: ppEq 1.05s ease-in-out infinite; }
+    .pp-eq.on span:nth-child(2) { animation: ppEq 0.78s ease-in-out 0.2s infinite; }
+    .pp-eq.on span:nth-child(3) { animation: ppEq 1.2s ease-in-out 0.35s infinite; }
+    @keyframes ppEq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    /* ==================== CHECKPOINT WINDOW STAGE ==================== */
+    .pp-booth {
+      position: relative;
+      border: 2px solid #353b31;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #161814;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.58);
+    }
+
+    .pp-booth-bg {
+      position: absolute;
+      inset: -14px;
+      background-image: url("./booth.jpg");
+      background-size: cover;
+      background-position: center 45%;
+      filter: brightness(0.54) contrast(1.06) saturate(0.92);
+      transform: scale(1.03);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+      will-change: transform;
+    }
+
+    .pp-booth.mood-err .pp-booth-bg {
+      filter: brightness(0.38) sepia(0.35) saturate(0.75);
+    }
+    .pp-booth.mood-ok .pp-booth-bg {
+      filter: brightness(0.64) saturate(1.04);
+    }
+
+    .pp-booth-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(20, 22, 18, 0.52) 0%, rgba(20, 22, 18, 0.16) 40%, rgba(20, 22, 18, 0.9) 88%, rgba(20, 22, 18, 0.98) 100%),
+        linear-gradient(90deg, rgba(20, 22, 18, 0.78) 0%, rgba(20, 22, 18, 0.2) 50%, rgba(20, 22, 18, 0.72) 100%);
+    }
+
+    #rainCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.65;
+    }
+
+    /* Animated Character Cards (Declarant & Chief Inspector) */
+    .pp-portrait {
+      position: relative;
+      border: 2px solid #3a4035;
+      border-radius: 3px;
+      overflow: hidden;
+      background: #1a1c17;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, filter 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .pp-portrait-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 3.35;
+      overflow: hidden;
+    }
+
+    .pp-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      display: block;
+      will-change: transform;
+    }
+
+    .pp-p-driver .pp-portrait-img {
+      animation: driverIdle 7.4s ease-in-out infinite;
+    }
+    .pp-p-inspector .pp-portrait-img {
+      animation: inspectorIdle 8.6s ease-in-out infinite;
+    }
+    @keyframes driverIdle {
+      0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+      50% { transform: scale(1.065) translate3d(-2px, -3px, 0); }
+    }
+    @keyframes inspectorIdle {
+      0%, 100% { transform: scale(1.03) translate3d(0, 0, 0); }
+      50% { transform: scale(1.065) translate3d(2px, -3px, 0); }
+    }
+
+    .pp-portrait.arrive {
+      animation: driverArrive 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes driverArrive {
+      0% { opacity: 0.45; transform: translateX(-16px) scale(0.98); }
+      100% { opacity: 1; transform: translateX(0) scale(1.02); }
+    }
+
+    .pp-portrait.active.pp-p-driver {
+      border-color: var(--pp-amber);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
+    }
+    .pp-portrait.active.pp-p-inspector {
+      border-color: #7ea892;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
+    }
+    .pp-portrait.idle {
+      filter: brightness(0.7) saturate(0.78);
+      transform: scale(0.985);
+    }
+
+    .pp-booth.mood-err .pp-portrait {
+      animation: boothJolt 0.36s ease;
+    }
+    @keyframes boothJolt {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      55% { transform: translateX(4px); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Intercom / Dialogue Strip */
+    .pp-intercom {
+      position: relative;
+      z-index: 6;
+      background: rgba(18, 20, 16, 0.95);
+      border-top: 2px solid #2f342b;
+      padding: 12px 18px;
+    }
+
+    /* Tabs (Steel filing folder tabs) */
+    .pp-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 2px solid #2f342b;
+      overflow-x: auto;
+    }
+    .pp-tab {
+      padding: 11px 16px;
+      background: #1b1e18;
+      border: 1px solid #2e332a;
+      border-bottom: none;
+      border-radius: 3px 3px 0 0;
+      color: var(--pp-muted);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .pp-tab:hover {
+      color: var(--pp-ink);
+      background: #232720;
+    }
+    .pp-tab.active {
+      background: var(--pp-paper);
+      color: var(--pp-paper-ink);
+      border-color: var(--pp-paper);
+    }
+
+    /* Cargo Queue Rail */
+    .pp-queue-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      background: var(--pp-desk);
+      border: 1px solid #30352c;
+      border-radius: 3px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pp-queue-btn:hover {
+      border-color: #555e4e;
+      background: var(--pp-desk-2);
+    }
+    .pp-queue-btn.current {
+      border-color: var(--pp-amber);
+      background: rgba(217, 155, 67, 0.12);
+    }
+    .pp-queue-btn.ok { border-left: 3px solid var(--pp-green); }
+    .pp-queue-btn.err { border-left: 3px solid var(--pp-red); }
+
+    /* ARCHIVAL CREAM PAPER WAYBILL (Signature Papers, Please Desk!) */
+    .pp-paper-doc {
+      position: relative;
+      background:
+        linear-gradient(180deg, #efe7d4 0%, #e5dac0 100%);
+      color: var(--pp-paper-ink);
+      border: 1px solid #b5a889;
+      border-radius: 3px;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.48),
+        inset 0 0 0 4px rgba(130, 114, 83, 0.14);
+      overflow: hidden;
+    }
+
+    .pp-paper-header {
+      border-bottom: 2px solid #2b2923;
+      padding-bottom: 10px;
+    }
+
+    .pp-eac-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #1e1d19;
+      padding: 2px 7px;
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      color: #1e1d19;
+    }
+
+    /* Ink Stamp slammed right onto the document! */
+    .pp-ink-stamp {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      z-index: 12;
+      padding: 6px 14px;
+      border: 4px solid currentColor;
+      border-radius: 4px;
+      font-family: Impact, 'Arial Black', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      pointer-events: none;
+      opacity: 0.9;
+      mix-blend-mode: multiply;
+      transform: rotate(-7deg);
+      animation: stampSlam 0.28s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    .pp-ink-stamp.ok { color: var(--pp-stamp-ok); }
+    .pp-ink-stamp.no { color: var(--pp-stamp-no); }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.1) rotate(-14deg); }
+      75% { opacity: 0.95; transform: scale(0.94) rotate(-6deg); }
+      100% { opacity: 0.9; transform: scale(1) rotate(-7deg); }
+    }
+
+    /* Interactive Option Rows on the Inspection Desk */
+    .pp-choice {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      background: #1b1e19;
+      border: 1px solid #353b30;
+      border-radius: 3px;
+      color: var(--pp-ink);
+      font-size: 14px;
+      line-height: 1.48;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+    }
+    .pp-choice:hover:not(:disabled) {
+      border-color: var(--pp-amber);
+      background: #232720;
+      transform: translateX(2px);
+    }
+    .pp-choice.selected {
+      border-color: var(--pp-amber);
+      background: rgba(217, 155, 67, 0.15);
+    }
+    .pp-choice.correct {
+      border-color: var(--pp-green) !important;
+      background: rgba(44, 140, 98, 0.18) !important;
+    }
+    .pp-choice.wrong {
+      border-color: var(--pp-red) !important;
+      background: rgba(185, 56, 56, 0.18) !important;
+      color: #f3c8c8;
+    }
+
+    /* Checklist & Paper Audit Lines */
+    .pp-audit-line {
+      padding: 11px 13px;
+      background: rgba(255, 252, 244, 0.62);
+      border: 1px solid #bfb396;
+      border-radius: 3px;
+      color: var(--pp-paper-ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .pp-audit-line:hover:not(.locked) {
+      background: rgba(255, 252, 244, 0.95);
+      border-color: #6b614b;
+    }
+    .pp-audit-line.picked {
+      background: rgba(27, 107, 72, 0.14);
+      border-color: var(--pp-stamp-ok);
+    }
+    .pp-audit-line.flagged {
+      background: rgba(159, 35, 35, 0.14);
+      border-color: var(--pp-stamp-no);
+    }
+    .pp-audit-line.res-ok {
+      background: rgba(27, 107, 72, 0.18);
+      border-color: var(--pp-stamp-ok);
+    }
+    .pp-audit-line.res-bad {
+      background: rgba(159, 35, 35, 0.2);
+      border-color: var(--pp-stamp-no);
+    }
+
+    /* Physical Stamp Action Buttons */
+    .pp-btn-stamp {
+      background: var(--pp-amber);
+      color: #161713;
+      border: 2px solid #f0c47d;
+      border-radius: 3px;
+      padding: 11px 20px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+    .pp-btn-stamp:hover:not(:disabled) {
+      background: #e6aa52;
+      transform: translateY(-1px);
+    }
+    .pp-btn-stamp:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .pp-btn-steel {
+      background: #232720;
+      color: var(--pp-ink);
+      border: 1px solid #485042;
+      border-radius: 3px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .pp-btn-steel:hover {
+      border-color: var(--pp-amber);
+      background: #2c3128;
+    }
+
+    /* Iconic Papers, Please Teleprinter Slips! */
+    .pp-slip-ok {
+      background: #1b2821;
+      border: 1px solid var(--pp-green);
+      border-left: 4px solid var(--pp-green);
+      color: #e4f4ec;
+      border-radius: 3px;
+      animation: slipPrint 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    .pp-slip-citation {
+      background: var(--pp-citation-bg);
+      color: var(--pp-citation-ink);
+      border: 2px dashed #8a3a3a;
+      border-radius: 2px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      animation: slipPrint 0.36s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes slipPrint {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Blitz Conveyor Stamp Buttons */
+    .pp-blitz-btn {
+      padding: 16px 14px;
+      border-radius: 3px;
+      border: 2px solid;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .pp-blitz-btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .pp-blitz-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .pp-blitz-ok {
+      background: rgba(27, 107, 72, 0.18);
+      border-color: var(--pp-green);
+      color: #d6f5e6;
+    }
+    .pp-blitz-no {
+      background: rgba(159, 35, 35, 0.2);
+      border-color: var(--pp-red);
+      color: #f9d8d8;
+    }
+
+    /* Range slider */
+    input[type="range"].pp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 3px;
+      width: 64px;
+      background: #3d4438;
+      border-radius: 99px;
+      outline: none;
+    }
+    input[type="range"].pp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
+      background: var(--pp-amber);
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .pp-portrait-frame { aspect-ratio: 1 / 1.06; }
+      .pp-ink-stamp { font-size: 14px; padding: 4px 8px; top: 10px; right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pp-app">
+    <div class="pp-grain" aria-hidden="true"></div>
+
+    <!-- TOP CHECKPOINT CONTROL BAR -->
+    <header class="pp-topbar">
+      <div class="pp-hazard-strip"></div>
+      <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="pp-display text-xl leading-none" style="color: var(--pp-amber);">
+            ТОВАРЫ, ПОЖАЛУЙСТА
+          </div>
+          <span class="hidden sm:inline-block h-4 w-px" style="background: #353b31;"></span>
+          <span class="pp-mono text-xs uppercase tracking-wider" style="color: var(--pp-muted);">
+            ЕАЭС • СОЮЗНОЕ ГОСУДАРСТВО • ТЕМА 15
+          </span>
+        </div>
+
+        <!-- Shift Stats -->
+        <div class="flex items-center gap-4 pp-mono text-xs">
+          <div>
+            <span style="color: var(--pp-muted);">РЕЙТИНГ</span>
+            <strong id="hudScore" class="text-sm ml-1" style="color: var(--pp-amber);">0</strong>
+          </div>
+          <div>
+            <span style="color: var(--pp-muted);">ШТРАФЫ</span>
+            <strong id="hudCitations" class="text-sm ml-1" style="color: #e47878;">0</strong>
+          </div>
+          <div class="hidden md:block font-bold uppercase" id="hudTitle" style="color: var(--pp-ink);">
+            Младший инспектор
+          </div>
+        </div>
+
+        <!-- Quiet Checkpoint Audio Control -->
+        <div class="flex items-center gap-2">
+          <button id="audioToggleBtn" type="button" class="flex items-center gap-2 px-2.5 py-1.5 rounded text-xs pp-mono uppercase border"
+            style="border-color: #3d4438; background: #1e211b; color: var(--pp-ink); cursor: pointer;">
+            <span class="pp-eq" id="audioEq"><span></span><span></span><span></span></span>
+            <span id="audioLabel">ПОСТ 15</span>
+          </button>
+          <input id="volSlider" type="range" min="0" max="100" value="22" class="pp-slider" title="Громкость фона и печати" aria-label="Громкость" />
+          <button id="resetAllBtn" type="button" class="px-2 py-1.5 rounded text-xs pp-mono uppercase border"
+            style="border-color: #343930; color: var(--pp-muted); background: transparent; cursor: pointer;">
+            Сброс
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+      <!-- CHECKPOINT BOOTH WINDOW + ANIMATED CHARACTERS -->
+      <section id="boothStage" class="pp-booth">
+        <div id="boothBg" class="pp-booth-bg"></div>
+        <canvas id="rainCanvas"></canvas>
+        <div class="pp-booth-shade"></div>
+
+        <div class="relative z-10 p-4 sm:p-6">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
+            <!-- Left: Checkpoint Briefing -->
+            <div class="md:col-span-5 space-y-3">
+              <div class="flex items-center gap-2 pp-mono text-xs uppercase tracking-widest" style="color: var(--pp-amber);">
+                <span style="width: 7px; height: 7px; background: var(--pp-amber); display: inline-block;"></span>
+                <span id="boothLocation">ПОСТ ЕДИНОГО РЫНКА • СМЕНА 15</span>
+              </div>
+              <h1 class="pp-display text-3xl sm:text-4xl leading-none text-white">
+                СВОБОДА<br />ПЕРЕДВИЖЕНИЯ ТОВАРОВ
+              </h1>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: #d4d0c4; max-width: 38ch;">
+                Проверяй накладные, техрегламенты <strong>ТР ЕАЭС</strong>, маркировку <strong>EAC</strong>, исключения ст. 29 и нормы Союзного государства. Кликни по перевозчику или инспектору для подсказки.
+              </p>
+
+              <!-- Shift Progress Bar -->
+              <div class="pt-1 space-y-1.5">
+                <div class="flex items-center justify-between pp-mono text-xs" style="color: var(--pp-muted);">
+                  <span>ПАРТИИ: <strong id="hudCases" class="text-white">0/10</strong></span>
+                  <span>БЛИЦ: <strong id="hudBlitz" class="text-white">0/10</strong></span>
+                  <span id="hudPct" style="color: var(--pp-amber);">0%</span>
+                </div>
+                <div style="height: 4px; background: rgba(233,228,215,0.14); overflow: hidden;">
+                  <div id="hudBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--pp-amber), var(--pp-green)); transition: width 0.35s ease;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Animated Declarant & Chief Inspector -->
+            <div class="md:col-span-7 grid grid-cols-2 gap-3 sm:gap-4">
+              <!-- Declarant / Carrier -->
+              <div id="cardDriver" class="pp-portrait pp-p-driver active" role="button" tabindex="0" aria-label="Перевозчик Виктор — получить реплику">
+                <div class="pp-portrait-frame">
+                  <img src="./driver.jpg" alt="Перевозчик Виктор" class="pp-portrait-img" />
+                  <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, transparent 54%, rgba(16,18,14,0.92) 100%);"></div>
+                  <div class="absolute top-2 left-2 pp-mono text-xs px-2 py-0.5 uppercase"
+                    style="background: rgba(20,22,18,0.82); border-left: 2px solid var(--pp-amber); color: var(--pp-ink);">
+                    ОКНО 01
+                  </div>
+                  <div id="driverLive" class="absolute top-2 right-2 pp-mono text-xs px-1.5 py-0.5 uppercase font-bold"
+                    style="background: var(--pp-amber); color: #161713;">
+                    У ОКНА
+                  </div>
+                  <div class="absolute bottom-2.5 left-3 right-3">
+                    <div class="pp-display text-lg leading-none text-white">ВИКТОР</div>
+                    <div class="text-xs mt-0.5" style="color: #c8c4b6;">Перевозчик / Декларант</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chief Inspector EEC -->
+              <div id="cardInspector" class="pp-portrait pp-p-inspector idle" role="button" tabindex="0" aria-label="Старший инспектор ЕЭК Елена — получить реплику">
+                <div class="pp-portrait-frame">
+                  <img src="./inspector.jpg" alt="Старший инспектор Елена" class="pp-portrait-img" />
+                  <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(180deg, transparent 54%, rgba(16,18,14,0.92) 100%);"></div>
+                  <div class="absolute top-2 left-2 pp-mono text-xs px-2 py-0.5 uppercase"
+                    style="background: rgba(20,22,18,0.82); border-left: 2px solid #7ea892; color: var(--pp-ink);">
+                    НАДЗОР ЕЭК
+                  </div>
+                  <div id="inspectorLive" class="hidden absolute top-2 right-2 pp-mono text-xs px-1.5 py-0.5 uppercase font-bold"
+                    style="background: #7ea892; color: #141814;">
+                    СВЯЗЬ
+                  </div>
+                  <div class="absolute bottom-2.5 left-3 right-3">
+                    <div class="pp-display text-lg leading-none text-white">ЕЛЕНА</div>
+                    <div class="text-xs mt-0.5" style="color: #c8c4b6;">Старший инспектор ЕЭК</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intercom Dialogue Bar -->
+        <div class="pp-intercom flex items-start gap-3">
+          <span id="talkBadge" class="pp-mono text-xs font-bold uppercase px-2 py-0.5 shrink-0 mt-0.5"
+            style="background: rgba(217,155,67,0.18); color: var(--pp-amber); border: 1px solid rgba(217,155,67,0.45);">
+            ВИКТОР
+          </span>
+          <p id="talkLine" class="text-sm leading-relaxed m-0" style="color: #eee9db;">
+            Добрый вечер, инспектор. Документы на первую партию уже на столе. Проверим, что тут по праву ЕАЭС законно, а что — чистый барьер.
+          </p>
+        </div>
+      </section>
+
+      <!-- FOLDER TABS -->
+      <nav class="pp-tabs" role="tablist">
+        <button type="button" class="pp-tab active" data-tab="shift" role="tab" aria-selected="true">
+          01 / Смена на посту (10 партий)
+        </button>
+        <button type="button" class="pp-tab" data-tab="blitz" role="tab" aria-selected="false">
+          02 / Блиц-конвейер (10)
+        </button>
+        <button type="button" class="pp-tab" data-tab="manual" role="tab" aria-selected="false">
+          03 / Служебная инструкция (Тема 15)
+        </button>
+      </nav>
+
+      <!-- ==================== TAB 1: 10 CARGO CASES ==================== -->
+      <section id="panel-shift" class="space-y-4">
+        <div id="cargoRail" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+        <div id="cargoDesk" class="space-y-4"></div>
+      </section>
+
+      <!-- ==================== TAB 2: 10-ROUND BLITZ ==================== -->
+      <section id="panel-blitz" class="hidden space-y-4">
+        <div class="p-5 sm:p-6 rounded border space-y-5" style="background: var(--pp-desk); border-color: #32382e;">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b" style="border-color: var(--pp-line);">
+            <div>
+              <div class="flex items-center gap-2.5 pp-mono text-xs uppercase tracking-widest" style="color: var(--pp-amber);">
+                <span>КОНВЕЙЕР ДОСМОТРА • ЕАЭС</span>
+                <span id="blitzStreak" class="hidden px-2 py-0.5 rounded font-bold" style="background: rgba(217,155,67,0.2); color: var(--pp-amber);">
+                  СЕРИЯ x2
+                </span>
+              </div>
+              <h2 class="pp-display text-2xl text-white mt-1 m-0">БЛИЦ: ЗАКОННО ИЛИ НАРУШЕНИЕ ПРАВА СОЮЗА?</h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="blitzTimerBtn" type="button" class="pp-btn-steel">
+                Таймер 15с: <span id="blitzTimerTxt" style="color: var(--pp-muted);">ВЫКЛ</span>
+              </button>
+              <button id="blitzResetBtn" type="button" class="pp-btn-steel">Заново</button>
+            </div>
+          </div>
+
+          <div id="blitzStage"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RULEBOOK (ТЕМА 15) ==================== -->
+      <section id="panel-manual" class="hidden space-y-4">
+        <div class="pp-paper-doc p-5 sm:p-6 space-y-5">
+          <div class="pp-paper-header flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="pp-mono text-xs uppercase tracking-widest" style="color: var(--pp-paper-muted);">
+                СЛУЖЕБНОЕ РУКОВОДСТВО ИНСПЕКТОРА • РАЗДЕЛ 3, ТЕМА 15
+              </div>
+              <h2 class="pp-display text-2xl sm:text-3xl mt-1 m-0" style="color: var(--pp-paper-ink);">
+                СВОБОДА ПЕРЕДВИЖЕНИЯ ТОВАРОВ В ЕАЭС И СОЮЗНОМ ГОСУДАРСТВЕ
+              </h2>
+            </div>
+            <div class="pp-eac-mark">EAC</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded border space-y-1.5" style="background: rgba(255,252,244,0.65); border-color: #bfb396;">
+              <div class="pp-mono text-xs font-bold uppercase" style="color: #8c4a19;">1. Основы единого рынка (ст. 25, 28 Договора о ЕАЭС)</div>
+              <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm leading-relaxed">
+                <li><strong>Ст. 25:</strong> свободное перемещение товаров между странами ЕАЭС <strong>без таможенного декларирования и таможенного контроля</strong> (кроме изъятий); на внешней границе — ЕТТ ЕАЭС и ТК ЕАЭС (ст. 42, 46).</li>
+                <li><strong>Ст. 28 (п. 3):</strong> во взаимной торговле запрещены таможенные пошлины (и сборы эквивалентного действия), меры нетарифного регулирования, спецзащитные, антидемпинговые и компенсационные меры.</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded border space-y-1.5" style="background: rgba(255,252,244,0.65); border-color: #bfb396;">
+              <div class="pp-mono text-xs font-bold uppercase" style="color: #8c2323;">2. Законные исключения (ст. 29 Договора о ЕАЭС)</div>
+              <p class="text-xs sm:text-sm leading-relaxed m-0">
+                Односторонние ограничения допустимы <strong>не для скрытого протекционизма</strong>, а строго в целях:
+                (1) охраны жизни и здоровья человека; (2) защиты общественной морали и правопорядка; (3) охраны окружающей среды; (4) охраны животных и растений; (4.1) охраны культурных ценностей; (5) выполнения международных обязательств; (6) обеспечения обороны и безопасности. <strong>Обязательно письменное уведомление ЕЭК и государств-членов!</strong>
+              </p>
+            </div>
+
+            <div class="p-4 rounded border space-y-1.5" style="background: rgba(255,252,244,0.65); border-color: #bfb396;">
+              <div class="pp-mono text-xs font-bold uppercase" style="color: #1b6b48;">3. Техрегулирование и безопасность (ст. 51–53, Прил. № 9)</div>
+              <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm leading-relaxed">
+                <li><strong>ТР ЕАЭС</strong> применяются одинаково и без изъятий (ст. 51); цели — жизнь/здоровье, имущество, экология, защита от введения в заблуждение, энергоэффективность и ресурсосбережение (ст. 52).</li>
+                <li>Стандарты (ГОСТ/СТБ) применяются на <strong>добровольной основе</strong> (ст. 51, 52).</li>
+                <li><strong>Ст. 53:</strong> выпуск в обращение только после оценки соответствия и с единым знаком <strong>EAC</strong>. <strong>Запрещено двойное регулирование</strong> (повторная нац. сертификация).</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded border space-y-1.5" style="background: rgba(255,252,244,0.65); border-color: #bfb396;">
+              <div class="pp-mono text-xs font-bold uppercase" style="color: #2f4e6b;">4. СФС-меры, НДС и препятствия (ст. 56, 72)</div>
+              <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm leading-relaxed">
+                <li><strong>Ст. 56:</strong> санитарные, ветеринарные и фитосанитарные меры должны иметь научное обоснование и не создавать скрытых барьеров.</li>
+                <li><strong>Ст. 72 (Прил. № 18):</strong> косвенные налоги по <strong>принципу страны назначения</strong> — экспорт по ставке <strong>НДС 0%</strong>, уплата в стране импорта не выше отечественной ставки.</li>
+                <li><strong>Препятствия ЕЭК:</strong> <em>Барьер</em> (нарушает право Союза) • <em>Изъятие</em> (прямо предусмотрено правом Союза) • <em>Ограничение</em> (нет единого регулирования).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded border" style="background: rgba(255,252,244,0.75); border-color: #8f8265;">
+            <div class="pp-mono text-xs font-bold uppercase mb-1" style="color: #1e1d19;">5. Союзное государство Беларуси и России (Договор от 08.12.1999)</div>
+            <p class="text-xs sm:text-sm leading-relaxed m-0">
+              <strong>Ст. 2:</strong> цель — завершение формирования таможенного союза и создание единого экономического пространства.
+              <strong>Ст. 17:</strong> к <strong>исключительному ведению</strong> Союзного государства относятся создание ЕЭП, правовых основ общего рынка (свободное перемещение товаров, услуг, капиталов, рабочей силы) и единая торговая и таможенно-тарифная политика в отношении третьих стран.
+              <strong>Ст. 20–23:</strong> переход к <strong>унифицированному, а затем единому</strong> хозяйственному законодательству, согласованная налоговая и ценовая политика.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CHECKPOINT POST 15 — QUIET PAPERS PLEASE INSPIRED AUDIO ENGINE
+       Soft rain on booth glass + low velvet minor pulse + rubber stamp + teleprinter
+       ========================================================================= */
+    const PostAudio = (() => {
+      let ctx = null;
+      let master = null;
+      let ambGain = null;
+      let ambFilter = null;
+      let sfxBus = null;
+      let playing = false;
+      let muted = false;
+      let vol = 0.22;
+      let pulseTimer = null;
+      let step = 0;
+
+      // Subtle, solemn Eastern-European minor bass motif (inspired by Papers Please, ultra-soft & low-passed)
+      const BASS_PATTERN = [82.41, 82.41, 98.0, 73.42, 65.41, 65.41, 73.42, 61.74];
+      const PAD_NOTES = [
+        [164.81, 196.0, 246.94],
+        [146.83, 196.0, 220.0],
+        [130.81, 164.81, 196.0],
+        [123.47, 164.81, 196.0]
+      ];
+
+      function init() {
+        if (ctx) return true;
+        const Ctor = window.AudioContext || window.webkitAudioContext;
+        if (!Ctor) return false;
+        ctx = new Ctor();
+
+        master = ctx.createGain();
+        master.gain.value = vol;
+        master.connect(ctx.destination);
+
+        ambFilter = ctx.createBiquadFilter();
+        ambFilter.type = 'lowpass';
+        ambFilter.frequency.value = 470;
+        ambFilter.Q.value = 0.8;
+
+        ambGain = ctx.createGain();
+        ambGain.gain.value = 0.0001;
+        ambFilter.connect(ambGain);
+        ambGain.connect(master);
+
+        sfxBus = ctx.createGain();
+        sfxBus.gain.value = 0.85;
+        sfxBus.connect(master);
+
+        startRainLoop();
+        return true;
+      }
+
+      function startRainLoop() {
+        const len = ctx.sampleRate * 3;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < len; i++) {
+          const w = Math.random() * 2 - 1;
+          b0 = 0.996 * b0 + w * 0.03;
+          b1 = 0.982 * b1 + w * 0.036;
+          b2 = 0.94 * b2 + w * 0.05;
+          d[i] = (b0 + b1 + b2) * 0.12;
+        }
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const rainBand = ctx.createBiquadFilter();
+        rainBand.type = 'bandpass';
+        rainBand.frequency.value = 620;
+        rainBand.Q.value = 0.55;
+
+        const g = ctx.createGain();
+        g.gain.value = 0.075;
+
+        src.connect(rainBand);
+        rainBand.connect(g);
+        g.connect(ambGain);
+        src.start();
+      }
+
+      function tickAmbient() {
+        if (!ctx || !playing) return;
+        const now = ctx.currentTime;
+        const bassFreq = BASS_PATTERN[step % BASS_PATTERN.length];
+
+        // Quiet low brass/bass pulse
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(bassFreq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.11, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        osc.connect(g);
+        g.connect(ambFilter);
+        osc.start(now);
+        osc.stop(now + 1.5);
+
+        // Warm melancholic pad every 2 beats
+        if (step % 2 === 0) {
+          const triad = PAD_NOTES[Math.floor(step / 2) % PAD_NOTES.length];
+          triad.forEach((f) => {
+            const p = ctx.createOscillator();
+            const pg = ctx.createGain();
+            p.type = 'sine';
+            p.frequency.setValueAtTime(f, now);
+            pg.gain.setValueAtTime(0.0001, now);
+            pg.gain.linearRampToValueAtTime(0.022, now + 0.9);
+            pg.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+            p.connect(pg);
+            pg.connect(ambFilter);
+            p.start(now);
+            p.stop(now + 3.3);
+          });
+        }
+        step += 1;
+      }
+
+      function start() {
+        if (!init()) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        if (playing) return;
+        playing = true;
+        muted = false;
+        const now = ctx.currentTime;
+        ambGain.gain.cancelScheduledValues(now);
+        ambGain.gain.setValueAtTime(Math.max(0.0001, ambGain.gain.value), now);
+        ambGain.gain.linearRampToValueAtTime(0.8, now + 2.0);
+        tickAmbient();
+        pulseTimer = setInterval(tickAmbient, 1650);
+        syncUI();
+      }
+
+      function stop(byUser = true) {
+        if (byUser) muted = true;
+        playing = false;
+        if (pulseTimer) { clearInterval(pulseTimer); pulseTimer = null; }
+        if (ctx && ambGain) {
+          const now = ctx.currentTime;
+          ambGain.gain.cancelScheduledValues(now);
+          ambGain.gain.setValueAtTime(Math.max(0.0001, ambGain.gain.value), now);
+          ambGain.gain.linearRampToValueAtTime(0.0001, now + 0.5);
+        }
+        syncUI();
+      }
+
+      function toggle() { if (playing) stop(true); else start(); }
+      function autoStart() { if (!muted && !playing) start(); }
+      function setVolume(v) {
+        vol = Math.max(0, Math.min(1, v));
+        if (ctx && master) master.gain.setTargetAtTime(vol, ctx.currentTime, 0.08);
+      }
+
+      // Soft paper rustle on tab/case switch
+      function sfxPaper() {
+        if (muted || vol <= 0.001) return;
+        if (!init()) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.08);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const flt = ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.value = 1400;
+        flt.Q.value = 1.2;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.09, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+        src.connect(flt); flt.connect(g); g.connect(sfxBus);
+        src.start(now);
+      }
+
+      // Heavy physical rubber stamp thump!
+      function sfxStamp() {
+        if (muted || vol <= 0.001) return;
+        if (!init()) return;
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(128, now);
+        osc.frequency.exponentialRampToValueAtTime(40, now + 0.09);
+        g.gain.setValueAtTime(0.26, now);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        osc.connect(g); g.connect(sfxBus);
+        osc.start(now); osc.stop(now + 0.12);
+      }
+
+      // Clean checkpoint green chime after stamp
+      function sfxApprove() {
+        sfxStamp();
+        if (muted || vol <= 0.001 || !ctx) return;
+        const now = ctx.currentTime + 0.09;
+        [329.63, 440.0].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.0001, now + i * 0.08);
+          g.gain.linearRampToValueAtTime(0.075, now + i * 0.08 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.35);
+          osc.connect(g); g.connect(sfxBus);
+          osc.start(now + i * 0.08); osc.stop(now + i * 0.08 + 0.38);
+        });
+      }
+
+      // Papers Please teleprinter citation chatter!
+      function sfxCitation() {
+        sfxStamp();
+        if (muted || vol <= 0.001 || !ctx) return;
+        const base = ctx.currentTime + 0.12;
+        [0, 0.075, 0.15, 0.225, 0.34].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = idx === 4 ? 'triangle' : 'square';
+          osc.frequency.setValueAtTime(idx === 4 ? 196 : 260 + (idx % 2) * 35, base + offset);
+          const flt = ctx.createBiquadFilter();
+          flt.type = 'lowpass';
+          flt.frequency.value = 650;
+          g.gain.setValueAtTime(0.055, base + offset);
+          g.gain.exponentialRampToValueAtTime(0.0001, base + offset + (idx === 4 ? 0.28 : 0.05));
+          osc.connect(flt); flt.connect(g); g.connect(sfxBus);
+          osc.start(base + offset); osc.stop(base + offset + 0.3);
+        });
+      }
+
+      function syncUI() {
+        const eq = document.getElementById('audioEq');
+        const lbl = document.getElementById('audioLabel');
+        if (eq) eq.classList.toggle('on', playing);
+        if (lbl) lbl.textContent = playing ? 'ПОСТ 15: ВКЛ' : 'ПОСТ 15: ВЫКЛ';
+      }
+
+      return { toggle, autoStart, setVolume, sfxPaper, sfxStamp, sfxApprove, sfxCitation };
+    })();
+
+    /* =========================================================================
+       2. BOOTH WINDOW RAIN & SUBTLE PARALLAX
+       ========================================================================= */
+    (function initRain() {
+      const canvas = document.getElementById('rainCanvas');
+      const ctx = canvas.getContext('2d');
+      let drops = [];
+
+      function resize() {
+        const r = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(300, r.width);
+        canvas.height = Math.max(200, r.height);
+        drops = Array.from({ length: 42 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          len: 10 + Math.random() * 18,
+          vy: 1.4 + Math.random() * 2.2,
+          vx: -0.35,
+          a: 0.08 + Math.random() * 0.16
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.lineWidth = 1;
+        for (const d of drops) {
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.y > canvas.height + 20) { d.y = -20; d.x = Math.random() * canvas.width; }
+          if (d.x < -10) d.x = canvas.width + 10;
+          ctx.strokeStyle = `rgba(218, 224, 212, ${d.a})`;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x + d.vx * 3, d.y + d.len);
+          ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+
+      const booth = document.getElementById('boothStage');
+      const bg = document.getElementById('boothBg');
+      booth.addEventListener('mousemove', (e) => {
+        const r = booth.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        bg.style.transform = `scale(1.05) translate3d(${-nx * 10}px, ${-ny * 6}px, 0)`;
+      });
+      booth.addEventListener('mouseleave', () => {
+        bg.style.transform = 'scale(1.03) translate3d(0, 0, 0)';
+      });
+    })();
+
+    /* =========================================================================
+       3. CHARACTER DIALOGUE (DRIVER VICTOR & INSPECTOR ELENA)
+       ========================================================================= */
+    const DRIVER_TIPS = [
+      'Запомни простое правило ст. 25 Договора о ЕАЭС: на внутренней границе Союза нет ни таможенного декларирования, ни ввозных пошлин.',
+      'Если на коробке стоит подлинный знак EAC и есть сертификат ТР ЕАЭС — требовать повторную национальную сертификацию запрещает ст. 53!',
+      'При экспорте из Беларуси в Россию или Казахстан применяется ставка НДС 0%, а налог платят уже в стране назначения (ст. 72).',
+      'По ст. 17 Договора 1999 года создание общего рынка товаров относится к исключительному ведению Союзного государства.'
+    ];
+    const INSPECTOR_TIPS = [
+      'Сверяй перечень ст. 29 Договора о ЕАЭС: «защита местного производителя» никогда не является законным основанием для запрета ввоза.',
+      'Не путай терминологию ЕЭК: барьер нарушает право Союза, изъятие прямо предусмотрено Договором, а ограничение вызвано пробелом единого регулирования.',
+      'Стандарты (ГОСТ, СТБ) применяются добровольно, а вот Технические регламенты ЕАЭС обязательны и действуют без изъятий (ст. 51–52).',
+      'Любое одностороннее ограничение по ст. 29 требует письменного уведомления ЕЭК и других государств-членов.'
+    ];
+    let tipIdx = 0;
+    let talkTimer = null;
+
+    function speak(who, text, locationStr, animateArrival = false) {
+      const cardD = document.getElementById('cardDriver');
+      const cardI = document.getElementById('cardInspector');
+      const liveD = document.getElementById('driverLive');
+      const liveI = document.getElementById('inspectorLive');
+      const badge = document.getElementById('talkBadge');
+      const line = document.getElementById('talkLine');
+      const loc = document.getElementById('boothLocation');
+
+      if (locationStr && loc) loc.textContent = locationStr;
+
+      const isDriver = who === 'driver';
+      cardD.classList.toggle('active', isDriver);
+      cardD.classList.toggle('idle', !isDriver);
+      cardI.classList.toggle('active', !isDriver);
+      cardI.classList.toggle('idle', isDriver);
+
+      if (animateArrival) {
+        cardD.classList.remove('arrive');
+        void cardD.offsetWidth;
+        cardD.classList.add('arrive');
+      }
+
+      liveD.classList.toggle('hidden', !isDriver);
+      liveI.classList.toggle('hidden', isDriver);
+
+      badge.textContent = isDriver ? 'ВИКТОР' : 'ЕЛЕНА (ЕЭК)';
+      badge.style.background = isDriver ? 'rgba(217,155,67,0.18)' : 'rgba(126,168,146,0.18)';
+      badge.style.color = isDriver ? 'var(--pp-amber)' : '#9fd1b6';
+      badge.style.borderColor = isDriver ? 'rgba(217,155,67,0.45)' : 'rgba(126,168,146,0.45)';
+
+      if (talkTimer) clearInterval(talkTimer);
+      line.textContent = '';
+      let pos = 0;
+      talkTimer = setInterval(() => {
+        pos += 3;
+        line.textContent = text.slice(0, pos);
+        if (pos >= text.length) { clearInterval(talkTimer); talkTimer = null; }
+      }, 13);
+    }
+
+    function setBoothMood(m) {
+      const b = document.getElementById('boothStage');
+      b.classList.remove('mood-ok', 'mood-err');
+      if (m === 'ok') b.classList.add('mood-ok');
+      if (m === 'err') b.classList.add('mood-err');
+    }
+
+    /* =========================================================================
+       4. 10 CARGO CASES — ТЕМА 15 (СВОБОДА ПЕРЕДВИЖЕНИЯ ТОВАРОВ В ЕАЭС И СГ)
+       ========================================================================= */
+    const CASES = [
+      {
+        id: 'p1',
+        num: '01',
+        norm: 'СТ. 25, П. 3 СТ. 28 ДОГОВОРА О ЕАЭС',
+        short: 'Внутренняя граница',
+        title: 'Партия 01: Пошлина на внутренней границе ЕАЭС',
+        route: 'МИНСК (РБ) → АЛМАТЫ (РК)',
+        cargo: 'Запчасти к тракторам (производство РБ)',
+        docCode: 'ТТН-2026/01-ЕАЭС',
+        stampOk: 'ПРОПУЩЕНО // БАРЬЕР СНЯТ',
+        type: 'single',
+        points: 100,
+        introWho: 'driver',
+        introText: 'Везём белорусские запчасти в Казахстан. На региональном посту вдруг потребовали таможенную декларацию и ввозную пошлину 5%. Это вообще законно?',
+        okText: 'Верно! Между государствами-членами ЕАЭС товары перемещаются без таможенного декларирования и таможенных пошлин.',
+        errText: 'Нарушение базового принципа Таможенного союза! Перечитай ст. 25 и п. 3 ст. 28 Договора о ЕАЭС.',
+        summary: 'Товар произведён на территории Республики Беларусь и следует покупателю в Республику Казахстан. Местный пост требует оформить таможенную декларацию и уплатить 5% пошлины.',
+        question: 'Какое решение обязан принять инспектор единого рынка?',
+        options: [
+          { id: 'a', text: 'Поддержать требование поста: каждое государство ЕАЭС вправе взимать умеренную пошлину до 5% для наполнения бюджета.' },
+          { id: 'b', text: 'Пропустить груз и признать требование незаконным барьером: ст. 25 и п. 3 ст. 28 Договора о ЕАЭС гарантируют свободное перемещение товаров без таможенного декларирования, пошлин и эквивалентных сборов.' },
+          { id: 'c', text: 'Освободить от пошлины, но обязательно оформить полную таможенную декларацию на внутренней границе.' },
+          { id: 'd', text: 'Пропустить только при наличии разрешения ВТО.' }
+        ],
+        correctId: 'b',
+        explain: 'По <strong>ст. 25 Договора о ЕАЭС</strong> внутри Таможенного союза обеспечивается свободное перемещение товаров между территориями государств-членов <strong>без применения таможенного декларирования и таможенного контроля</strong> (за исключением прямо предусмотренных случаев). <strong>П. 3 ст. 28</strong> прямо запрещает ввозные/вывозные пошлины и сборы эквивалентного действия во взаимной торговле.'
+      },
+      {
+        id: 'p2',
+        num: '02',
+        norm: 'СТ. 25, 42, 46 ДОГОВОРА О ЕАЭС',
+        short: 'Внешняя граница и ЕТТ',
+        title: 'Партия 02: Ввоз электроники из третьей страны',
+        route: 'ТРЕТЬЯ СТРАНА → БРЕСТ (ВНЕШНЯЯ ГРАНИЦА ЕАЭС)',
+        cargo: 'Промышленные серверы и чипы',
+        docCode: 'ВЭД-042/ЕТТ',
+        stampOk: 'РЕЖИМ ЕТТ ПРИМЕНЁН',
+        type: 'single',
+        points: 100,
+        introWho: 'driver',
+        introText: 'Везём серверы из-за пределов ЕАЭС. Заказчик уверяет: раз в Союзе свобода движения товаров, пошлин и квот на внешней границе тоже нет. Пропустишь?',
+        okText: 'Точно. Свобода без пошлин действует внутри Союза, а на внешнем контуре работают Единый таможенный тариф, ТН ВЭД и единые меры нетарифного регулирования.',
+        errText: 'Ошибочно смешивать внутренний рынок и внешнюю границу ЕАЭС! Изучи ст. 25, 42 и 46 Договора о ЕАЭС.',
+        summary: 'Партия серверов пересекает внешнюю таможенную границу ЕАЭС из государства, не входящего в Союз. Перевозчик требует беспошлинного пропуска со ссылкой на свободу передвижения товаров.',
+        question: 'Какой правовой режим применяется на внешней границе ЕАЭС?',
+        options: [
+          { id: 'a', text: 'Применяются Единый таможенный тариф ЕАЭС (ст. 42), единая ТН ВЭД ЕАЭС, Таможенный кодекс ЕАЭС и единые меры нетарифного регулирования (ст. 46); лишь после выпуска в свободное обращение товар получит свободу движения внутри Союза.' },
+          { id: 'b', text: 'Каждая страна ЕАЭС самостоятельно устанавливает любые пошлины на внешней границе без согласования с Союзом.' },
+          { id: 'c', text: 'Свобода движения товаров освобождает от пошлин даже на внешней границе ЕАЭС.' },
+          { id: 'd', text: 'К товарам из третьих стран применяются только санитарные правила без таможенного контроля.' }
+        ],
+        correctId: 'a',
+        explain: 'Таможенный союз ЕАЭС (<strong>ст. 25</strong>) сочетает внутреннюю свободу торговли с <strong>единым внешним контуром</strong>: действуют <strong>Единый таможенный тариф ЕАЭС и ТН ВЭД ЕАЭС (ст. 42)</strong>, <strong>единые меры нетарифного регулирования (ст. 46)</strong> и Таможенный кодекс ЕАЭС.'
+      },
+      {
+        id: 'p3',
+        num: '03',
+        norm: 'СТ. 51–53, ПРИЛОЖЕНИЕ № 9 К ДОГОВОРУ О ЕАЭС',
+        short: 'Техрегламент и ЕАС',
+        title: 'Партия 03: Сертификат ТР ЕАЭС и знак «EAC»',
+        route: 'КАЗАНЬ → МИНСК • СМЕШАННЫЙ ГРУЗ',
+        cargo: 'Коробка А: детские игрушки | Коробка Б: LED-светильники',
+        docCode: 'ТР-053/EAC',
+        stampOk: 'ДОСМОТР ЕАС ЗАВЕРШЁН',
+        type: 'dual',
+        points: 120,
+        introWho: 'driver',
+        introText: 'В кузове две партии. На игрушках нет знака EAC и сертификата, а на светильниках знак EAC и сертификат ТР ЕАЭС есть — но на складе требуют ещё раз сертифицировать их по местным правилам!',
+        okText: 'Идеальный досмотр по ст. 53 Договора о ЕАЭС: без оценки соответствия и знака EAC — стоп, а двойная национальная сертификация запрещена.',
+        errText: 'Пересмотри ст. 53 Договора о ЕАЭС: единый знак EAC открывает весь рынок без повторных процедур, но без него выпуск запрещён.',
+        summary: 'Две категории продукции подпадают под действие технических регламентов ЕАЭС. Вынеси точный вердикт по каждой коробке.',
+        question: 'Определи законное решение для Коробки А и Коробки Б:',
+        cases: [
+          {
+            id: 'a',
+            badge: 'КОРОБКА А • ДЕТСКИЕ ИГРУШКИ (БЕЗ СЕРТИФИКАТА И ЗНАКА EAC)',
+            text: 'Товар подпадает под ТР ТС «О безопасности игрушек», но поставщик не прошёл оценку соответствия и не нанёс маркировку EAC.',
+            options: [
+              { id: 'stop', label: 'ЗАДЕРЖАТЬ — продукция, подпадающая под ТР ЕАЭС, выпускается в обращение только после оценки соответствия и маркировки знаком EAC (ст. 53).' },
+              { id: 'pass', label: 'ПРОПУСТИТЬ — достаточно устной гарантии производителя о безопасности.' }
+            ],
+            correctId: 'stop'
+          },
+          {
+            id: 'b',
+            badge: 'КОРОБКА Б • СВЕТИЛЬНИКИ (ЕСТЬ СЕРТИФИКАТ ТР ЕАЭС И ЗНАК EAC)',
+            text: 'Товар полностью соответствует ТР ЕАЭС, документы и маркировка EAC в порядке, но местный орган требует пройти повторную национальную сертификацию.',
+            options: [
+              { id: 'pass', label: 'ПРОПУСТИТЬ И ПРЕСЕЧЬ БАРЬЕР — ст. 53 запрещает предъявлять дополнительные национальные требования и требовать повторную оценку соответствия.' },
+              { id: 'stop', label: 'ЗАДЕРЖАТЬ — каждое государство вправе дублировать сертификацию ЕАЭС своими процедурами.' }
+            ],
+            correctId: 'pass'
+          }
+        ],
+        explain: '<strong>Статья 53 Договора о ЕАЭС</strong> устанавливает два зеркальных правила: (1) продукция, в отношении которой вступил в силу ТР Союза, допускается на рынок <strong>только</strong> после оценки соответствия и с маркировкой <strong>ЕАС</strong>; (2) государства-члены <strong>не вправе</strong> предъявлять к такой продукции дополнительные национальные требования или требовать повторных процедур оценки соответствия.'
+      },
+      {
+        id: 'p4',
+        num: '04',
+        norm: 'СТ. 29 ДОГОВОРА О ЕАЭС',
+        short: 'Исключения ст. 29',
+        title: 'Партия 04: Законные исключения или протекционизм?',
+        route: 'ВНУТРЕННИЙ РЫНОК ЕАЭС • ПРОВЕРКА УВЕДОМЛЕНИЙ',
+        cargo: 'Пакет из 6 односторонних ограничительных мер',
+        docCode: 'УВЕД-029/ЕЭК',
+        stampOk: 'РЕЕСТР СТ. 29 ПРОВЕРЕН',
+        type: 'checklist',
+        points: 140,
+        introWho: 'inspector',
+        introText: 'На стол легли 6 проектов односторонних ограничений во взаимной торговле. Отметь ТОЛЬКО те основания, которые прямо разрешены ст. 29 Договора о ЕАЭС. Протекционизм отсекай жёстко.',
+        okText: 'Точное знание исчерпывающего перечня ст. 29! Экономический протекционизм и фискальные интересы под исключения не подпадают.',
+        errText: 'Внимание: ст. 29 содержит закрытый перечень целей и прямо запрещает скрытые ограничения торговли!',
+        summary: 'Государства-члены ЕАЭС представили обоснования временных ограничений во взаимной торговле. Проверь их по <strong>п. 1 ст. 29 Договора о ЕАЭС</strong>.',
+        question: 'Отметь ВСЕ законные цели введения ограничений по ст. 29 Договора о ЕАЭС (4 из 6):',
+        items: [
+          { id: 'i1', label: 'Охрана жизни и здоровья человека', hint: 'При условии отсутствия неоправданной дискриминации', allowed: true },
+          { id: 'i2', label: 'Защита отечественного завода от более дешёвых товаров соседа по ЕАЭС', hint: 'Поддержка национального производителя на внутреннем рынке', allowed: false },
+          { id: 'i3', label: 'Охрана культурных ценностей', hint: 'Предотвращение незаконного вывоза исторических реликвий', allowed: true },
+          { id: 'i4', label: 'Охрана окружающей среды, животных и растений', hint: 'Экологическая безопасность', allowed: true },
+          { id: 'i5', label: 'Пополнение дефицитного регионального бюджета за счёт сбора на ввоз', hint: 'Временный фискальный сбор на товары партнёров', allowed: false },
+          { id: 'i6', label: 'Обеспечение обороны страны и безопасности государства-члена', hint: 'Ограничение оборота отдельных категорий продукции', allowed: true }
+        ],
+        explain: '<strong>Статья 29 Договора о ЕАЭС</strong> допускает ограничения <em>исключительно</em> в целях охраны жизни и здоровья человека, защиты общественной морали и правопорядка, охраны окружающей среды, животных и растений, культурных ценностей, выполнения международных обязательств, обеспечения обороны и безопасности — и <strong>никогда</strong> как средство скрытого протекционизма или пополнения бюджета.'
+      },
+      {
+        id: 'p5',
+        num: '05',
+        norm: 'РАЗДЕЛ XI, СТ. 56–59 ДОГОВОРА О ЕАЭС',
+        short: 'СФС-меры и карантин',
+        title: 'Партия 05: Ветеринарный запрет без экспертизы',
+        route: 'БИШКЕК → МИНСК • РЕФРИЖЕРАТОР',
+        cargo: 'Охлаждённая мясная и молочная продукция',
+        docCode: 'СФС-056/ВЕТ',
+        stampOk: 'КРИТЕРИИ СФС УСТАНОВЛЕНЫ',
+        type: 'single',
+        points: 110,
+        introWho: 'driver',
+        introText: 'Рефрижератор стоит уже вторые сутки. Региональный надзор закрыл ввоз, ссылаясь на «ветеринарные риски», но никаких научных данных и уведомлений в ЕЭК не представил.',
+        okText: 'Верно! Санитарные, ветеринарные и фитосанитарные меры по ст. 56 должны быть научно обоснованы, соразмерны и сопровождаться установленным порядком уведомления.',
+        errText: 'СФС-меры — не карт-бланш для произвольных запретов. Проверь принципы ст. 56 Договора о ЕАЭС.',
+        summary: 'На партию сельхозпродукции наложен временный ветеринарный запрет без научного обоснования и без уведомления ЕЭК и государства-экспортёра.',
+        question: 'Какие требования ст. 56 Договора о ЕАЭС нарушены при введении этой меры?',
+        options: [
+          { id: 'a', text: 'Никакие: в сфере ветеринарии и фитосанитарии любая страна ЕАЭС вправе закрывать рынок без объяснения причин.' },
+          { id: 'b', text: 'СФС-меры обязаны базироваться на научных принципах, применяться строго в необходимой степени (с опорой на международные стандарты) и вводиться с обязательным соблюдением порядка уведомления и взаимодействия с ЕЭК.' },
+          { id: 'c', text: 'Ветеринарные меры вообще запрещены в ЕАЭС даже при реальной эпидемии.' },
+          { id: 'd', text: 'Временные СФС-меры может вводить только Суд ЕАЭС.' }
+        ],
+        correctId: 'b',
+        explain: 'По <strong>ст. 56 Договора о ЕАЭС</strong> санитарные, ветеринарно-санитарные и карантинные фитосанитарные меры применяются на основе <strong>научных принципов</strong>, строго в степени, необходимой для защиты жизни и здоровья, и с соблюдением порядка уведомления и взаимодействия в рамках ЕЭК.'
+      },
+      {
+        id: 'p6',
+        num: '06',
+        norm: 'СТ. 72, ПРИЛОЖЕНИЕ № 18 К ДОГОВОРУ О ЕАЭС',
+        short: 'НДС 0% и страна назначения',
+        title: 'Партия 06: Налоговый спор по экспорту мебели',
+        route: 'ГРОДНО (РБ) → МОСКВА (РФ)',
+        cargo: 'Партия корпусной мебели (контракт B2B)',
+        docCode: 'НАЛОГ-072/НДС',
+        stampOk: 'НДС 0% ПОДТВЕРЖДЁН',
+        type: 'single',
+        points: 110,
+        introWho: 'driver',
+        introText: 'Бухгалтерия запуталась: кто платит НДС при вывозе мебели из Гродно в Москву — экспортёр в Беларуси или импортёр в стране назначения? И могут ли впаять повышенную ставку как для «чужих»?',
+        okText: 'Отлично. Ст. 72 Договора о ЕАЭС: принцип страны назначения, НДС 0% при экспорте и запрет дискриминационных ставок.',
+        errText: 'Перепутан механизм косвенных налогов в ЕАЭС! Загляни в ст. 72 и Приложение № 18.',
+        summary: 'Белорусская фабрика поставляет мебель партнёру из другой страны ЕАЭС. Нужно определить порядок взимания НДС и акцизов.',
+        question: 'Как взимаются косвенные налоги во взаимной торговле товарами в ЕАЭС (ст. 72)?',
+        options: [
+          { id: 'a', text: 'По принципу страны происхождения: экспортёр платит полный НДС у себя, а импортёр налог не платит.' },
+          { id: 'b', text: 'По принципу страны назначения: при экспорте применяется нулевая ставка НДС (0%) и освобождение от акцизов, налог уплачивается в стране импорта, причём по ставке НЕ выше, чем для аналогичных отечественных товаров.' },
+          { id: 'c', text: 'НДС уплачивается дважды — и в стране вывоза, и в стране ввоза.' },
+          { id: 'd', text: 'Косвенные налоги во взаимной торговле ЕАЭС полностью отменены в обеих странах.' }
+        ],
+        correctId: 'b',
+        explain: '<strong>Статья 72 Договора о ЕАЭС</strong> (и <strong>Приложение № 18</strong>) закрепляет <strong>принцип страны назначения</strong>: при экспорте товаров действует <strong>ставка НДС 0%</strong> (и освобождение от акцизов), а уплата косвенных налогов происходит в государстве-импортёре по ставкам, не превышающим ставки для аналогичных отечественных товаров.'
+      },
+      {
+        id: 'p7',
+        num: '07',
+        norm: 'РЕЕСТР ПРЕПЯТСТВИЙ ЕЭК (СТ. 28 ДОГОВОРА О ЕАЭС)',
+        short: 'Барьер / Изъятие / Ограничение',
+        title: 'Партия 07: Классификация препятствий на рынке ЕАЭС',
+        route: 'ДЕПАРТАМЕНТ ФУНКЦИОНИРОВАНИЯ ВНУТРЕННИХ РЫНКОВ ЕЭК',
+        cargo: 'Три кейса для реестра препятствий ЕЭК',
+        docCode: 'ЕЭК-РЕЕСТР/07',
+        stampOk: 'КЛАССИФИКАЦИЯ ПРИНЯТА',
+        type: 'dual',
+        points: 130,
+        introWho: 'inspector',
+        introText: 'В докладе ЕЭК строго разделяют три термина: «барьер», «изъятие» и «ограничение». На экзамене это любимый вопрос. Распредели два типовых кейса без ошибки.',
+        okText: 'Безупречно! Барьер — прямое нарушение права Союза; изъятие — предусмотренное правом исключение; ограничение — пробел единого регулирования.',
+        errText: 'Осторожно: не путай незаконный барьер с предусмотренным Договором изъятием или ограничением из-за пробела норм.',
+        summary: 'В Евразийской экономической комиссии препятствия на внутреннем рынке делятся на <strong>барьеры</strong>, <strong>изъятия</strong> и <strong>ограничения</strong>.',
+        question: 'Определи точную категорию препятствия для обоих случаев:',
+        cases: [
+          {
+            id: 'k1',
+            badge: 'КЕЙС 1 • ПРЯМОЕ НАРУШЕНИЕ НОРМ ДОГОВОРА О ЕАЭС',
+            text: 'Государство-член ввело скрытый национальный сбор при ввозе товаров партнёров, что прямо противоречит п. 3 ст. 28 Договора о ЕАЭС.',
+            options: [
+              { id: 'bar', label: 'БАРЬЕР — препятствие, прямо не соответствующее (нарушающее) право Союза' },
+              { id: 'ex', label: 'ИЗЪЯТИЕ — предусмотренное Договором о ЕАЭС исключение' },
+              { id: 'lim', label: 'ОГРАНИЧЕНИЕ — препятствие из-за отсутствия правового регулирования в праве Союза' }
+            ],
+            correctId: 'bar'
+          },
+          {
+            id: 'k2',
+            badge: 'КЕЙС 2 • РАЗЛИЧИЯ ЗАКОНОДАТЕЛЬСТВ ПРИ ОТСУТСТВИИ ЕДИНОЙ НОРМЫ ЕАЭС',
+            text: 'В праве Союза ещё не принят единый регламент для нового вида продукции, из-за чего национальные требования двух стран различаются и тормозят поставки.',
+            options: [
+              { id: 'bar', label: 'БАРЬЕР — прямое нарушение права Союза' },
+              { id: 'ex', label: 'ИЗЪЯТИЕ — исключение, прямо прописанное в Договоре о ЕАЭС' },
+              { id: 'lim', label: 'ОГРАНИЧЕНИЕ — препятствие, возникшее из-за отсутствия единого правового регулирования в праве Союза' }
+            ],
+            correctId: 'lim'
+          }
+        ],
+        explain: 'Триада препятствий ЕЭК: <strong>Барьер</strong> — прямо нарушает право Союза (подлежит безусловному устранению); <strong>Изъятие</strong> — прямо предусмотренное правом Союза исключение из общего режима; <strong>Ограничение</strong> — препятствие из-за отсутствия единого регулирования в праве Союза (требует гармонизации/принятия общих актов).'
+      },
+      {
+        id: 'p8',
+        num: '08',
+        norm: 'СТ. 51–52 ДОГОВОРА О ЕАЭС',
+        short: 'Стандарты и цели ТР',
+        title: 'Партия 08: Стандарты ГОСТ/СТБ и цели техрегламентов',
+        route: 'ЛАБОРАТОРИЯ ТЕХРЕГУЛИРОВАНИЯ • СЕРТИФИКАЦИЯ',
+        cargo: 'Бытовые холодильники и энергоёмкая техника',
+        docCode: 'ТР-048/СТ-52',
+        stampOk: 'НОРМЫ ТР ПОДТВЕРЖДЕНЫ',
+        type: 'dual',
+        points: 120,
+        introWho: 'driver',
+        introText: 'Инспектор на заводе спорит: обязателен ли каждый стандарт ГОСТ/СТБ сам по себе, и можно ли принимать техрегламент ЕАЭС ради энергоэффективности холодильников?',
+        okText: 'Верно! Стандарты применяются добровольно (ст. 51–52), а энергоэффективность и ресурсосбережение прямо входят в цели принятия ТР ЕАЭС.',
+        errText: 'Проверь ст. 51 и 52 Договора о ЕАЭС: не путай обязательность техрегламента с добровольностью стандартов.',
+        summary: 'Два ключевых вопроса технического регулирования ЕАЭС по <strong>статьям 51 и 52 Договора о ЕАЭС</strong>:',
+        question: 'Выбери правильные ответы по стандартам и целям технических регламентов:',
+        cases: [
+          {
+            id: 's1',
+            badge: 'ВОПРОС А • ПРИМЕНЕНИЕ СТАНДАРТОВ (СТ. 51–52)',
+            text: 'На какой основе применяются стандарты (межгосударственные и национальные) в системе технического регулирования ЕАЭС?',
+            options: [
+              { id: 'vol', label: 'На добровольной основе (их соблюдение обеспечивает презумпцию соответствия требованиям ТР ЕАЭС, если иное прямо не требуется для выполнения ТР)' },
+              { id: 'mand', label: 'Все национальные стандарты строго обязательны наравне с техническими регламентами' }
+            ],
+            correctId: 'vol'
+          },
+          {
+            id: 's2',
+            badge: 'ВОПРОС Б • ЭНЕРГОЭФФЕКТИВНОСТЬ В ТР ЕАЭС (СТ. 52)',
+            text: 'Допускает ли ст. 52 принятие технического регламента ЕАЭС в целях обеспечения энергетической эффективности и ресурсосбережения (как ТР ЕАЭС 048/2019)?',
+            options: [
+              { id: 'yes', label: 'ДА — энергоэффективность и ресурсосбережение прямо указаны среди целей принятия ТР Союза в ст. 52' },
+              { id: 'no', label: 'НЕТ — техрегламенты принимаются только для пожарной и пищевой безопасности' }
+            ],
+            correctId: 'yes'
+          }
+        ],
+        explain: 'По <strong>ст. 51–52 Договора о ЕАЭС</strong> технические регламенты Союза обязательны и применяются <strong>без изъятий</strong>, тогда как стандарты носят <strong>добровольный характер</strong>. В перечень целей принятия ТР ЕАЭС (п. 1 ст. 52) прямо входят защита жизни/здоровья, имущества, окружающей среды, предупреждение введения в заблуждение, а также <strong>обеспечение энергетической эффективности и ресурсосбережения</strong>.'
+      },
+      {
+        id: 'p9',
+        num: '09',
+        norm: 'ДОГОВОР О СОЗДАНИИ СОЮЗНОГО ГОСУДАРСТВА 1999 Г. (СТ. 2, 17, 20)',
+        short: 'Союзное государство',
+        title: 'Партия 09: Правовой режим товаров в Союзном государстве',
+        route: 'МИНСК — СМОЛЕНСК • СОЮЗНЫЙ КОРИДОР',
+        cargo: 'Союзная кооперационная поставка (РБ ↔ РФ)',
+        docCode: 'СГ-1999/СТ-17',
+        stampOk: 'НОРМА СГ ПОДТВЕРЖДЕНА',
+        type: 'dual',
+        points: 130,
+        introWho: 'inspector',
+        introText: 'В Теме 15 спрашивают не только ЕАЭС, но и Союзное государство Беларуси и России. Вспомни Договор от 8 декабря 1999 года — статьи 17 и 20.',
+        okText: 'Отлично знаешь Договор о создании Союзного государства! Исключительное ведение по ст. 17 и переход от унифицированного к единому законодательству по ст. 20.',
+        errText: 'Освежи Договор о создании Союзного государства 1999 г. (ст. 2, 17, 20) в служебной инструкции.',
+        summary: 'Договор о создании Союзного государства от <strong>8 декабря 1999 г.</strong> закрепляет правовые основы единого рынка Беларуси и России.',
+        question: 'Ответь на оба вопроса по Договору о создании Союзного государства 1999 г.:',
+        cases: [
+          {
+            id: 'sg1',
+            badge: 'ВОПРОС А • ПРЕДМЕТЫ ВЕДЕНИЯ (СТ. 17 ДОГОВОРА 1999 Г.)',
+            text: 'К какому ведению отнесены создание ЕЭП, правовых основ общего рынка (свободное перемещение товаров) и единая торговая и таможенно-тарифная политика в отношении третьих стран?',
+            options: [
+              { id: 'excl', label: 'К исключительному ведению Союзного государства (ст. 17)' },
+              { id: 'joint', label: 'Исключительно к внутреннему ведению каждого из двух государств без участия органов Союзного государства' }
+            ],
+            correctId: 'excl'
+          },
+          {
+            id: 'sg2',
+            badge: 'ВОПРОС Б • ХОЗЯЙСТВЕННОЕ ЗАКОНОДАТЕЛЬСТВО (СТ. 20 ДОГОВОРА 1999 Г.)',
+            text: 'Какая модель развития законодательства, регулирующего хозяйственную деятельность в ЕЭП Союзного государства, закреплена в ст. 20?',
+            options: [
+              { id: 'uni', label: 'Действует унифицированное, а затем и единое законодательство (включая гражданское и налоговое)' },
+              { id: 'none', label: 'Полный отказ от сближения гражданского и налогового права' }
+            ],
+            correctId: 'uni'
+          }
+        ],
+        explain: 'Согласно <strong>ст. 17 Договора о создании Союзного государства (08.12.1999)</strong>, создание ЕЭП, правовых основ общего рынка, обеспечивающего свободное перемещение товаров, а также единая торговая и таможенно-тарифная политика отнесены к <strong>исключительному ведению Союзного государства</strong>. По <strong>ст. 20</strong> формируется <strong>унифицированное, а затем и единое</strong> законодательство в хозяйственной сфере.'
+      },
+      {
+        id: 'p10',
+        num: '10',
+        norm: 'КОМПЛЕКСНЫЙ АУДИТ • СТ. 25, 28, 29, 53, 72 ДОГОВОРА О ЕАЭС',
+        short: 'Финал: аудит накладной',
+        title: 'ФИНАЛ: Найди 3 нарушения в протоколе досмотра',
+        route: 'БРЕСТ (РБ) → АСТАНА (РК) • ИТОГОВЫЙ КОНТРОЛЬ',
+        cargo: 'Бытовые электроприборы (производство ЕАЭС)',
+        docCode: 'АУДИТ-10/ФИНАЛ',
+        stampOk: 'ВСЕ 3 НАРУШЕНИЯ ВЫЯВЛЕНЫ',
+        type: 'audit',
+        points: 180,
+        introWho: 'inspector',
+        introText: 'Последняя проверка смены. В итоговом протоколе досмотра 6 записей: три законные и ровно ТРИ грубейших нарушения права ЕАЭС. Пометь все три нарушения — и смена закрыта.',
+        okText: 'Блестящий аудит! Все три нарушения — внутренний сбор, повторная сертификация и протекционизм по ст. 29 — пойманы точно.',
+        errText: 'Не все нарушения найдены (или отмечена законная норма). Внимательно перепроверь каждую строку по ст. 25, 28, 29, 53 и 72!',
+        summary: 'Перед тобой итоговый бланк досмотра партии бытовых электроприборов на маршруте <strong>Брест (РБ) → Астана (РК)</strong>.',
+        question: 'Кликни и отметь ВСЕ 3 строки, в которых допущено нарушение права ЕАЭС:',
+        items: [
+          {
+            id: 'a1',
+            label: '1. Товар произведён в ЕАЭС и перемещается между РБ и РК без таможенного декларирования (ст. 25).',
+            hint: 'Режим внутренней границы Таможенного союза',
+            isBug: false
+          },
+          {
+            id: 'a2',
+            label: '2. На региональном КПП взыскан внутренний дорожно-таможенный сбор 3% от стоимости партии в пользу местного бюджета.',
+            hint: 'Финансовое обременение при пересечении внутренней границы',
+            isBug: true
+          },
+          {
+            id: 'a3',
+            label: '3. На упаковке электроприборов нанесён единый знак обращения EAC, приложен действующий сертификат ТР ЕАЭС.',
+            hint: 'Оценка соответствия и маркировка (ст. 53)',
+            isBug: false
+          },
+          {
+            id: 'a4',
+            label: '4. Инспектор потребовал повторно пройти национальную сертификацию в стране ввоза поверх действующего сертификата ТР ЕАЭС.',
+            hint: 'Дополнительная процедура оценки соответствия',
+            isBug: true
+          },
+          {
+            id: 'a5',
+            label: '5. Экспортёр применил ставку НДС 0%, уплата косвенного налога осуществляется в стране назначения (ст. 72).',
+            hint: 'Порядок косвенного налогообложения',
+            isBug: false
+          },
+          {
+            id: 'a6',
+            label: '6. Власти ввели односторонний запрет на ввоз по ст. 29 «для поддержки местного завода», не уведомляя ЕЭК.',
+            hint: 'Основание и процедура ограничений по ст. 29',
+            isBug: true
+          }
+        ],
+        explain: 'Три нарушения права ЕАЭС: <strong>строка 2</strong> — сборы эквивалентного действия запрещены п. 3 ст. 28; <strong>строка 4</strong> — двойное регулирование и повторная нац. сертификация при наличии сертификата ТР ЕАЭС запрещены ст. 53; <strong>строка 6</strong> — ст. 29 запрещает скрытый протекционизм и требует письменного уведомления ЕЭК и государств-членов.'
+      }
+    ];
+
+    /* =========================================================================
+       5. 10-ROUND BLITZ CONVEYOR (ТЕМА 15)
+       ========================================================================= */
+    const BLITZ = [
+      {
+        norm: 'СТ. 25 ДОГОВОРА О ЕАЭС',
+        text: 'Товары, произведённые в одном государстве-члене ЕАЭС, перемещаются в другое государство-член ЕАЭС без таможенного декларирования.',
+        isValid: true,
+        explain: 'ЗАКОННО. Ст. 25 закрепляет свободное перемещение товаров внутри ЕАЭС без таможенного декларирования и таможенного контроля (кроме прямо предусмотренных изъятий).'
+      },
+      {
+        norm: 'П. 3 СТ. 28 ДОГОВОРА О ЕАЭС',
+        text: 'Государство-член ЕАЭС вправе применять антидемпинговые пошлины в отношении товаров, произведённых в другом государстве-члене ЕАЭС.',
+        isValid: false,
+        explain: 'НАРУШЕНИЕ. П. 3 ст. 28 прямо запрещает во взаимной торговле ввозные/вывозные пошлины, а также специальные защитные, антидемпинговые и компенсационные меры.'
+      },
+      {
+        norm: 'СТ. 51 ДОГОВОРА О ЕАЭС',
+        text: 'Технические регламенты ЕАЭС применяются и исполняются во всех государствах-членах Союза одинаково и без изъятий.',
+        isValid: true,
+        explain: 'ЗАКОННО. Это один из базовых принципов технического регулирования ЕАЭС (ст. 51 Договора о ЕАЭС).'
+      },
+      {
+        norm: 'СТ. 53 ДОГОВОРА О ЕАЭС',
+        text: 'Товар, подпадающий под действие ТР ЕАЭС, можно выпустить в обращение без знака EAC, если продавец дал письменную расписку о качестве.',
+        isValid: false,
+        explain: 'НАРУШЕНИЕ. По ст. 53 продукция под действием ТР ЕАЭС допускается на рынок только после прохождения оценки соответствия и с маркировкой единым знаком EAC.'
+      },
+      {
+        norm: 'СТ. 29 ДОГОВОРА О ЕАЭС',
+        text: 'Если государство-член вводит одностороннее ограничение во взаимной торговле по ст. 29, оно обязано письменно уведомить об этом ЕЭК и другие государства-члены.',
+        isValid: true,
+        explain: 'ЗАКОННО. Письменное уведомление ЕЭК и других государств-членов — обязательное процедурное условие ст. 29 Договора о ЕАЭС.'
+      },
+      {
+        norm: 'СТ. 51–52 ДОГОВОРА О ЕАЭС',
+        text: 'Применение стандартов (ГОСТ, СТБ) в системе технического регулирования ЕАЭС носит добровольный характер.',
+        isValid: true,
+        explain: 'ЗАКОННО. В отличие от обязательных технических регламентов, стандарты применяются на добровольной основе (ст. 51, 52).'
+      },
+      {
+        norm: 'СТ. 72 ДОГОВОРА О ЕАЭС',
+        text: 'При импорте товара из другой страны ЕАЭС государство вправе установить ставку НДС выше, чем на аналогичный отечественный товар.',
+        isValid: false,
+        explain: 'НАРУШЕНИЕ. По ст. 72 и Приложению № 18 ставки косвенных налогов при импорте не должны превышать ставки, применяемые к аналогичным отечественным товарам.'
+      },
+      {
+        norm: 'РЕЕСТР ПРЕПЯТСТВИЙ ЕЭК',
+        text: 'В терминологии ЕЭК препятствие, прямо предусмотренное самим Договором о ЕАЭС как исключение из общего режима, называется «барьером».',
+        isValid: false,
+        explain: 'НАРУШЕНИЕ. Предусмотренное правом Союза исключение называется «ИЗЪЯТИЕМ», тогда как «барьер» — это препятствие, нарушающее право Союза.'
+      },
+      {
+        norm: 'СТ. 17 ДОГОВОРА О СОЗДАНИИ СОЮЗНОГО ГОСУДАРСТВА',
+        text: 'По Договору о создании Союзного государства 1999 года создание правовых основ общего рынка товаров относится к исключительному ведению Союзного государства.',
+        isValid: true,
+        explain: 'ЗАКОННО. Абз. 1 ст. 17 Договора о создании Союзного государства от 08.12.1999 относит это к исключительному ведению Союзного государства.'
+      },
+      {
+        norm: 'СТ. 53 ДОГОВОРА О ЕАЭС',
+        text: 'Государство-член ЕАЭС вправе требовать повторной национальной сертификации продукции, которая уже прошла оценку соответствия по ТР ЕАЭС и имеет знак EAC.',
+        isValid: false,
+        explain: 'НАРУШЕНИЕ. Ст. 53 прямо запрещает двойное регулирование — повторные процедуры оценки соответствия и дополнительные национальные требования.'
+      }
+    ];
+
+    /* =========================================================================
+       6. APP STATE & RENDERING
+       ========================================================================= */
+    const state = {
+      tab: 'shift',
+      caseIdx: 0,
+      results: {}, // { p1: 'ok' | 'err' }
+      picks: {},
+      citations: 0,
+
+      blitzIdx: 0,
+      blitzAnswered: false,
+      blitzScore: 0,
+      blitzStreak: 0,
+      blitzBest: 0,
+      blitzHist: [],
+      blitzTimed: false,
+      blitzLeft: 15.0,
+      blitzTimer: null
+    };
+
+    function updateHUD() {
+      const okCases = Object.values(state.results).filter((v) => v === 'ok').length;
+      const total = CASES.length + BLITZ.length;
+      const done = okCases + state.blitzScore;
+      const pct = Math.round((done / total) * 100);
+
+      let score = state.blitzScore * 50;
+      CASES.forEach((c) => { if (state.results[c.id] === 'ok') score += c.points; });
+
+      document.getElementById('hudScore').textContent = score;
+      document.getElementById('hudCitations').textContent = state.citations;
+      document.getElementById('hudCases').textContent = `${okCases}/${CASES.length}`;
+      document.getElementById('hudBlitz').textContent = `${state.blitzScore}/${BLITZ.length}`;
+      document.getElementById('hudPct').textContent = `${pct}%`;
+      document.getElementById('hudBar').style.width = `${pct}%`;
+
+      const titles = ['Младший инспектор', 'Инспектор КПП', 'Старший инспектор', 'Эксперт ЕЭК', 'Советник Единого рынка'];
+      const lvl = Math.min(4, Math.floor((done / total) * 4.5));
+      document.getElementById('hudTitle').textContent = titles[lvl];
+    }
+
+    function renderRail() {
+      const rail = document.getElementById('cargoRail');
+      rail.innerHTML = CASES.map((c, idx) => {
+        const res = state.results[c.id];
+        const cur = idx === state.caseIdx;
+        const mark = res === 'ok' ? 'ОК' : res === 'err' ? 'ШТРАФ' : '—';
+        const col = res === 'ok' ? 'var(--pp-green)' : res === 'err' ? '#e47878' : 'var(--pp-muted)';
+        return `
+          <button type="button" class="pp-queue-btn ${cur ? 'current' : ''} ${res || ''}" data-idx="${idx}">
+            <div class="flex items-center justify-between w-full pp-mono text-xs">
+              <span style="color: ${cur ? 'var(--pp-amber)' : 'var(--pp-muted)'};">№ ${c.num}</span>
+              <span style="color: ${col}; font-weight: 700;">${mark}</span>
+            </div>
+            <div class="text-xs font-semibold truncate w-full text-white">${c.short}</div>
+          </button>
+        `;
+      }).join('');
+
+      rail.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          PostAudio.autoStart();
+          PostAudio.sfxPaper();
+          state.caseIdx = Number(b.dataset.idx);
+          setBoothMood(null);
+          renderCase(true);
+        });
+      });
+    }
+
+    function renderCase(announce = false) {
+      renderRail();
+      const c = CASES[state.caseIdx];
+      const desk = document.getElementById('cargoDesk');
+      const res = state.results[c.id];
+      const locked = Boolean(res);
+
+      if (announce) {
+        if (res === 'ok') {
+          setBoothMood('ok');
+          speak('inspector', c.okText, `ПОСТ 15 • ${c.route}`);
+        } else if (res === 'err') {
+          setBoothMood('err');
+          speak('inspector', c.errText, `ПОСТ 15 • ${c.route}`);
+        } else {
+          setBoothMood(null);
+          speak(c.introWho, c.introText, `ПОСТ 15 • ${c.route}`, c.introWho === 'driver');
+        }
+      }
+
+      if (!state.picks[c.id]) {
+        if (c.type === 'checklist' || c.type === 'audit') state.picks[c.id] = [];
+        else if (c.type === 'dual') state.picks[c.id] = {};
+        else state.picks[c.id] = null;
+      }
+
+      const stampHtml = locked
+        ? `<div class="pp-ink-stamp ${res === 'ok' ? 'ok' : 'no'}">${res === 'ok' ? c.stampOk : 'ПРОТОКОЛ ОШИБКИ'}</div>`
+        : '';
+
+      let interactiveHtml = '';
+
+      if (c.type === 'single') {
+        const picked = state.picks[c.id];
+        interactiveHtml = `
+          <div class="p-4 sm:p-5 rounded border space-y-3" style="background: var(--pp-desk); border-color: #32382e;">
+            <div class="text-sm font-semibold text-white">${c.question}</div>
+            <div class="space-y-2">
+              ${c.options
+                .map((opt, idx) => {
+                  const key = ['A', 'B', 'C', 'D'][idx];
+                  let cls = '';
+                  if (locked) {
+                    if (opt.id === c.correctId) cls = 'correct';
+                    else if (opt.id === picked) cls = 'wrong';
+                  } else if (opt.id === picked) cls = 'selected';
+                  return `
+                    <button type="button" class="pp-choice ${cls}" data-opt="${opt.id}" ${locked ? 'disabled' : ''}>
+                      <span class="pp-mono text-xs font-bold px-2 py-0.5 rounded shrink-0" style="background: rgba(217,155,67,0.16); color: var(--pp-amber);">${key}</span>
+                      <span>${opt.text}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+            ${
+              !locked
+                ? `<div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                     <span class="pp-mono text-xs" style="color: var(--pp-muted);">СТАВКА СМЕНЫ: <strong style="color: var(--pp-amber);">+${c.points}</strong></span>
+                     <button id="submitCaseBtn" type="button" class="pp-btn-stamp" ${picked ? '' : 'disabled'}>Поставить печать</button>
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+      } else if (c.type === 'dual') {
+        const map = state.picks[c.id];
+        const ready = c.cases.every((sub) => Boolean(map[sub.id]));
+        interactiveHtml = `
+          <div class="p-4 sm:p-5 rounded border space-y-4" style="background: var(--pp-desk); border-color: #32382e;">
+            <div class="text-sm font-semibold text-white">${c.question}</div>
+            ${c.cases
+              .map((sub) => {
+                const picked = map[sub.id];
+                return `
+                  <div class="p-4 rounded border space-y-2.5" style="background: #171915; border-color: #2e332a;">
+                    <div class="pp-mono text-xs font-bold uppercase" style="color: var(--pp-amber);">${sub.badge}</div>
+                    <p class="text-sm leading-relaxed m-0" style="color: #dbd6c9;">${sub.text}</p>
+                    <div class="space-y-2 pt-1">
+                      ${sub.options
+                        .map((opt) => {
+                          let cls = '';
+                          if (locked) {
+                            if (opt.id === sub.correctId) cls = 'correct';
+                            else if (opt.id === picked) cls = 'wrong';
+                          } else if (opt.id === picked) cls = 'selected';
+                          return `
+                            <button type="button" class="pp-choice ${cls}" data-sub="${sub.id}" data-opt="${opt.id}" ${locked ? 'disabled' : ''}>
+                              <span class="pp-mono text-xs shrink-0" style="color: ${picked === opt.id ? 'var(--pp-amber)' : 'var(--pp-muted)'};">${picked === opt.id ? '[x]' : '[ ]'}</span>
+                              <span>${opt.label}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+            ${
+              !locked
+                ? `<div class="pt-1 flex flex-wrap items-center justify-between gap-3">
+                     <span class="pp-mono text-xs" style="color: var(--pp-muted);">ЗАПОЛНИ ОБА БЛОКА • НАГРАДА: <strong style="color: var(--pp-amber);">+${c.points}</strong></span>
+                     <button id="submitCaseBtn" type="button" class="pp-btn-stamp" ${ready ? '' : 'disabled'}>Поставить печать</button>
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+      } else if (c.type === 'checklist' || c.type === 'audit') {
+        const isAudit = c.type === 'audit';
+        const arr = state.picks[c.id];
+        interactiveHtml = `
+          <div class="pp-paper-doc p-4 sm:p-5 space-y-3">
+            <div class="text-sm font-bold" style="color: var(--pp-paper-ink);">${c.question}</div>
+            <div class="${isAudit ? 'space-y-2' : 'grid grid-cols-1 md:grid-cols-2 gap-2'}">
+              ${c.items
+                .map((it) => {
+                  const isPicked = arr.includes(it.id);
+                  const truth = isAudit ? it.isBug : it.allowed;
+                  let cls = isPicked ? (isAudit ? 'flagged' : 'picked') : '';
+                  let tag = isPicked ? (isAudit ? 'НАРУШЕНИЕ' : 'ЗАКОННО') : 'ПРОВЕРИТЬ';
+                  let tagStyle = isPicked
+                    ? isAudit
+                      ? 'background: #9f2323; color: #fff;'
+                      : 'background: #1b6b48; color: #fff;'
+                    : 'background: rgba(30,29,25,0.09); color: #5b5546;';
+
+                  if (locked) {
+                    cls = 'locked ' + (isPicked === truth ? 'res-ok' : 'res-bad');
+                    if (isAudit) {
+                      tag = it.isBug ? 'НАРУШЕНИЕ' : 'НОРМА';
+                      tagStyle = it.isBug ? 'background: #9f2323; color: #fff;' : 'background: #1b6b48; color: #fff;';
+                    } else {
+                      tag = it.allowed ? 'ПО СТ. 29' : 'ЗАПРЕЩЕНО';
+                      tagStyle = it.allowed ? 'background: #1b6b48; color: #fff;' : 'background: #9f2323; color: #fff;';
+                    }
+                  }
+                  return `
+                    <div class="pp-audit-line ${cls}" data-item="${it.id}" role="checkbox" aria-checked="${isPicked}">
+                      <div>
+                        <div class="text-sm font-semibold leading-snug">${it.label}</div>
+                        <div class="text-xs mt-0.5" style="color: var(--pp-paper-muted);">${it.hint}</div>
+                      </div>
+                      <span class="pp-mono text-xs font-bold px-2 py-1 rounded shrink-0" style="${tagStyle}">${tag}</span>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+            ${
+              !locked
+                ? `<div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t" style="border-color: #c2b699;">
+                     <span class="pp-mono text-xs" style="color: var(--pp-paper-muted);">
+                       ${isAudit ? `ОТМЕЧЕНО НАРУШЕНИЙ: <strong>${arr.length} / 3</strong>` : `ОТМЕЧЕНО ЗАКОННЫХ МЕР: <strong>${arr.length}</strong>`}
+                     </span>
+                     <button id="submitCaseBtn" type="button" class="pp-btn-stamp" ${arr.length > 0 ? '' : 'disabled'}>Поставить печать</button>
+                   </div>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      const slipHtml = locked
+        ? res === 'ok'
+          ? `
+            <div class="pp-slip-ok p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <div class="pp-display text-2xl" style="color: #7ee0b4;">ПРОВЕРКА ПРОЙДЕНА // +${c.points}</div>
+                <span class="pp-mono text-xs uppercase" style="color: #a9d9c2;">СООТВЕТСТВУЕТ ПРАВУ СОЮЗА</span>
+              </div>
+              <p class="text-sm leading-relaxed m-0">${c.explain}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                ${
+                  state.caseIdx < CASES.length - 1
+                    ? `<button id="nextCaseBtn" type="button" class="pp-btn-stamp">Следующая партия →</button>`
+                    : `<button id="goBlitzBtn" type="button" class="pp-btn-stamp">Перейти к Блиц-конвейеру →</button>`
+                }
+              </div>
+            </div>
+          `
+          : `
+            <div class="pp-slip-citation p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b" style="border-color: rgba(138,58,58,0.35);">
+                <div class="pp-mono text-xs font-bold uppercase tracking-widest">
+                  ПРОТОКОЛ ЗАМЕЧАНИЯ // CITATION #0${state.citations}
+                </div>
+                <span class="pp-mono text-xs font-bold uppercase">НАРУШЕНИЕ ИНСТРУКЦИИ</span>
+              </div>
+              <p class="text-sm leading-relaxed m-0"><strong>Правовое обоснование:</strong> ${c.explain}</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="retryCaseBtn" type="button" class="pp-btn-steel">Пересмотреть партию</button>
+                ${
+                  state.caseIdx < CASES.length - 1
+                    ? `<button id="nextCaseBtn" type="button" class="pp-btn-stamp">Следующая партия →</button>`
+                    : `<button id="goBlitzBtn" type="button" class="pp-btn-stamp">Перейти к Блиц-конвейеру →</button>`
+                }
+              </div>
+            </div>
+          `
+        : '';
+
+      desk.innerHTML = `
+        <!-- Archival Paper Waybill Card -->
+        <div class="pp-paper-doc p-5 sm:p-6 space-y-3">
+          ${stampHtml}
+          <div class="pp-paper-header flex flex-wrap items-start justify-between gap-3 pr-24 sm:pr-44">
+            <div>
+              <div class="pp-mono text-xs font-bold uppercase tracking-wider" style="color: #7c4a1d;">
+                ${c.docCode} • ${c.norm}
+              </div>
+              <h2 class="pp-display text-2xl sm:text-3xl leading-tight mt-1 m-0" style="color: var(--pp-paper-ink);">
+                ${c.title}
+              </h2>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pp-mono p-3 rounded border" style="background: rgba(255,252,244,0.58); border-color: #c2b699;">
+            <div><span style="color: var(--pp-paper-muted);">МАРШРУТ:</span> <strong>${c.route}</strong></div>
+            <div><span style="color: var(--pp-paper-muted);">ГРУЗ:</span> <strong>${c.cargo}</strong></div>
+          </div>
+
+          <p class="text-sm leading-relaxed m-0" style="color: #292721;">${c.summary}</p>
+        </div>
+
+        ${interactiveHtml}
+        ${slipHtml}
+      `;
+
+      // Bind interactions
+      if (!locked) {
+        if (c.type === 'single') {
+          desk.querySelectorAll('[data-opt]').forEach((b) => {
+            b.addEventListener('click', () => {
+              PostAudio.autoStart();
+              PostAudio.sfxPaper();
+              state.picks[c.id] = b.dataset.opt;
+              renderCase(false);
+            });
+          });
+        } else if (c.type === 'dual') {
+          desk.querySelectorAll('[data-sub]').forEach((b) => {
+            b.addEventListener('click', () => {
+              PostAudio.autoStart();
+              PostAudio.sfxPaper();
+              state.picks[c.id][b.dataset.sub] = b.dataset.opt;
+              renderCase(false);
+            });
+          });
+        } else if (c.type === 'checklist' || c.type === 'audit') {
+          desk.querySelectorAll('[data-item]').forEach((el) => {
+            el.addEventListener('click', () => {
+              PostAudio.autoStart();
+              PostAudio.sfxPaper();
+              const id = el.dataset.item;
+              const arr = state.picks[c.id];
+              const idx = arr.indexOf(id);
+              if (idx >= 0) arr.splice(idx, 1);
+              else arr.push(id);
+              renderCase(false);
+            });
+          });
+        }
+        const subBtn = document.getElementById('submitCaseBtn');
+        if (subBtn) subBtn.addEventListener('click', () => evaluateCase(c));
+      } else {
+        const retryBtn = document.getElementById('retryCaseBtn');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            PostAudio.sfxPaper();
+            delete state.results[c.id];
+            delete state.picks[c.id];
+            setBoothMood(null);
+            updateHUD();
+            renderCase(true);
+          });
+        }
+        const nextBtn = document.getElementById('nextCaseBtn');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            PostAudio.sfxPaper();
+            state.caseIdx += 1;
+            setBoothMood(null);
+            renderCase(true);
+          });
+        }
+        const blitzBtn = document.getElementById('goBlitzBtn');
+        if (blitzBtn) {
+          blitzBtn.addEventListener('click', () => {
+            PostAudio.sfxPaper();
+            switchTab('blitz');
+          });
+        }
+      }
+    }
+
+    function evaluateCase(c) {
+      let ok = false;
+      if (c.type === 'single') ok = state.picks[c.id] === c.correctId;
+      else if (c.type === 'dual') ok = c.cases.every((sub) => state.picks[c.id][sub.id] === sub.correctId);
+      else if (c.type === 'checklist') ok = c.items.every((it) => state.picks[c.id].includes(it.id) === it.allowed);
+      else if (c.type === 'audit') ok = c.items.every((it) => state.picks[c.id].includes(it.id) === it.isBug);
+
+      state.results[c.id] = ok ? 'ok' : 'err';
+      if (ok) {
+        PostAudio.sfxApprove();
+        setBoothMood('ok');
+        speak('inspector', c.okText, `ПОСТ 15 • ${c.route}`);
+      } else {
+        state.citations += 1;
+        PostAudio.sfxCitation();
+        setBoothMood('err');
+        speak('inspector', c.errText, `ПРОТОКОЛ ЗАМЕЧАНИЯ • ${c.docCode}`);
+      }
+
+      updateHUD();
+      renderCase(false);
+    }
+
+    /* =========================================================================
+       7. 10-ROUND BLITZ CONVEYOR
+       ========================================================================= */
+    function stopTimer() {
+      if (state.blitzTimer) { clearInterval(state.blitzTimer); state.blitzTimer = null; }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.blitzTimed || state.blitzAnswered || state.blitzIdx >= BLITZ.length) return;
+      state.blitzLeft = 15.0;
+      state.blitzTimer = setInterval(() => {
+        state.blitzLeft = Math.max(0, +(state.blitzLeft - 0.1).toFixed(1));
+        const fill = document.getElementById('bTimerFill');
+        const num = document.getElementById('bTimerNum');
+        if (fill) fill.style.width = `${(state.blitzLeft / 15) * 100}%`;
+        if (num) num.textContent = `${state.blitzLeft.toFixed(1)}s`;
+        if (state.blitzLeft <= 0) {
+          stopTimer();
+          answerBlitz(null, true);
+        }
+      }, 100);
+    }
+
+    function renderBlitz(announce = false) {
+      const st = document.getElementById('blitzStage');
+      const streakEl = document.getElementById('blitzStreak');
+      const tLbl = document.getElementById('blitzTimerTxt');
+
+      tLbl.textContent = state.blitzTimed ? 'ВКЛ' : 'ВЫКЛ';
+      tLbl.style.color = state.blitzTimed ? 'var(--pp-green)' : 'var(--pp-muted)';
+
+      if (state.blitzStreak >= 2) {
+        streakEl.classList.remove('hidden');
+        streakEl.textContent = `СЕРИЯ x${state.blitzStreak}`;
+      } else {
+        streakEl.classList.add('hidden');
+      }
+
+      if (state.blitzIdx >= BLITZ.length) {
+        stopTimer();
+        const pct = Math.round((state.blitzScore / BLITZ.length) * 100);
+        setBoothMood(pct >= 70 ? 'ok' : 'err');
+        speak(
+          'inspector',
+          pct >= 70
+            ? `Смена на конвейере закрыта: ${state.blitzScore} из ${BLITZ.length}. Отличное владение правом ЕАЭС и Союзного государства.`
+            : `Слишком много ошибок (${state.blitzScore} из ${BLITZ.length}). Открой служебную инструкцию по Теме 15 и повтори смену.`,
+          'КОНВЕЙЕР • ИТОГИ СМЕНЫ'
+        );
+
+        st.innerHTML = `
+          <div class="${pct >= 70 ? 'pp-slip-ok' : 'pp-slip-citation'} p-6 space-y-4">
+            <div class="pp-display text-3xl">${pct === 100 ? 'ИДЕАЛЬНАЯ СМЕНА • 10/10' : pct >= 70 ? 'СМЕНА ЗАСЧИТАНА' : 'ТРЕБУЕТСЯ ПЕРЕАТТЕСТАЦИЯ'}</div>
+            <div class="grid grid-cols-3 gap-3 max-w-md pp-mono">
+              <div class="p-3 rounded border" style="background: rgba(0,0,0,0.16); border-color: rgba(255,255,255,0.15);">
+                <div class="text-xs opacity-75">ВЕРНО</div>
+                <div class="pp-display text-2xl">${state.blitzScore}/${BLITZ.length}</div>
+              </div>
+              <div class="p-3 rounded border" style="background: rgba(0,0,0,0.16); border-color: rgba(255,255,255,0.15);">
+                <div class="text-xs opacity-75">СЕРИЯ</div>
+                <div class="pp-display text-2xl">x${state.blitzBest}</div>
+              </div>
+              <div class="p-3 rounded border" style="background: rgba(0,0,0,0.16); border-color: rgba(255,255,255,0.15);">
+                <div class="text-xs opacity-75">БАЛЛЫ</div>
+                <div class="pp-display text-2xl">+${state.blitzScore * 50}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="bReplayBtn" type="button" class="pp-btn-stamp">Пройти конвейер заново</button>
+              <button id="bManualBtn" type="button" class="pp-btn-steel">Служебная инструкция</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('bReplayBtn').addEventListener('click', resetBlitz);
+        document.getElementById('bManualBtn').addEventListener('click', () => switchTab('manual'));
+        return;
+      }
+
+      const item = BLITZ[state.blitzIdx];
+      if (announce && !state.blitzAnswered) {
+        setBoothMood(null);
+        speak(
+          state.blitzIdx % 2 === 0 ? 'driver' : 'inspector',
+          `Сигнал ${state.blitzIdx + 1} из ${BLITZ.length} (${item.norm}). Пропускаем или фиксируем нарушение?`,
+          `КОНВЕЙЕР • СИГНАЛ ${state.blitzIdx + 1}/${BLITZ.length}`
+        );
+      }
+
+      const progressSegs = BLITZ.map((_, i) => {
+        const h = state.blitzHist[i];
+        let bg = 'rgba(233,228,215,0.14)';
+        if (h) bg = h.ok ? 'var(--pp-green)' : 'var(--pp-red)';
+        else if (i === state.blitzIdx) bg = 'var(--pp-amber)';
+        return `<span style="flex:1; height:4px; background:${bg};"></span>`;
+      }).join('');
+
+      const res = state.blitzAnswered ? state.blitzHist[state.blitzIdx] : null;
+
+      st.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-center justify-between pp-mono text-xs">
+            <span style="color: var(--pp-muted);">КАРТОЧКА <strong class="text-white">${state.blitzIdx + 1}</strong> / ${BLITZ.length}</span>
+            <span style="color: var(--pp-amber);">${item.norm}</span>
+          </div>
+          <div class="flex gap-1.5">${progressSegs}</div>
+
+          ${
+            state.blitzTimed
+              ? `<div class="space-y-1">
+                   <div class="flex justify-between pp-mono text-xs">
+                     <span style="color: var(--pp-amber);">ЛИМИТ ВРЕМЕНИ НА ДОСМОТР</span>
+                     <span id="bTimerNum" class="text-white">${state.blitzLeft.toFixed(1)}s</span>
+                   </div>
+                   <div style="height: 4px; background: rgba(233,228,215,0.12); overflow: hidden;">
+                     <div id="bTimerFill" style="height:100%; width:${(state.blitzLeft / 15) * 100}%; background: linear-gradient(90deg, var(--pp-green), var(--pp-amber), var(--pp-red)); transition: width 0.1s linear;"></div>
+                   </div>
+                 </div>`
+              : ''
+          }
+
+          <div class="pp-paper-doc p-6 text-center relative">
+            ${
+              res
+                ? `<div class="pp-ink-stamp ${res.ok ? 'ok' : 'no'}">${res.ok ? 'ВЕРНО' : 'ШТРАФ'}</div>`
+                : ''
+            }
+            <div class="pp-mono text-xs uppercase tracking-widest mb-2" style="color: var(--pp-paper-muted);">
+              ДЕКЛАРАЦИЯ // ПОЛОЖЕНИЕ НА ПРОВЕРКУ
+            </div>
+            <p class="text-base sm:text-lg font-bold leading-relaxed m-0" style="color: var(--pp-paper-ink);">
+              «${item.text}»
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="bBtnOk" type="button" class="pp-blitz-btn pp-blitz-ok" ${state.blitzAnswered ? 'disabled' : ''}>
+              <div class="pp-display text-xl">ЗАКОННО</div>
+              <div class="text-xs mt-0.5 opacity-80">Соответствует Теме 15</div>
+            </button>
+            <button id="bBtnNo" type="button" class="pp-blitz-btn pp-blitz-no" ${state.blitzAnswered ? 'disabled' : ''}>
+              <div class="pp-display text-xl">НАРУШЕНИЕ</div>
+              <div class="text-xs mt-0.5 opacity-80">Противоречит праву Союза</div>
+            </button>
+          </div>
+
+          ${
+            res
+              ? `<div class="${res.ok ? 'pp-slip-ok' : 'pp-slip-citation'} p-4 space-y-3">
+                   <div class="flex flex-wrap items-center justify-between gap-2">
+                     <div class="pp-display text-xl">
+                       ${res.timeout ? 'ВРЕМЯ ИСТЕКЛО' : res.ok ? 'ПЕЧАТЬ ПОДТВЕРЖДЕНА // +50' : 'ЗАМЕЧАНИЕ ИНСПЕКТОРА'}
+                     </div>
+                     <button id="bBtnNext" type="button" class="pp-btn-stamp">
+                       ${state.blitzIdx < BLITZ.length - 1 ? 'Следующая карточка →' : 'Итоги смены'}
+                     </button>
+                   </div>
+                   <p class="text-sm leading-relaxed m-0">${item.explain}</p>
+                 </div>`
+              : ''
+          }
+        </div>
+      `;
+
+      if (!state.blitzAnswered) {
+        document.getElementById('bBtnOk').addEventListener('click', () => answerBlitz(true, false));
+        document.getElementById('bBtnNo').addEventListener('click', () => answerBlitz(false, false));
+        startTimer();
+      } else {
+        document.getElementById('bBtnNext').addEventListener('click', () => {
+          PostAudio.sfxPaper();
+          state.blitzIdx += 1;
+          state.blitzAnswered = false;
+          state.blitzLeft = 15.0;
+          renderBlitz(true);
+        });
+      }
+    }
+
+    function answerBlitz(choice, timeout) {
+      if (state.blitzAnswered) return;
+      PostAudio.autoStart();
+      stopTimer();
+      const item = BLITZ[state.blitzIdx];
+      const ok = !timeout && choice === item.isValid;
+
+      state.blitzAnswered = true;
+      state.blitzHist[state.blitzIdx] = { ok, timeout };
+
+      if (ok) {
+        state.blitzScore += 1;
+        state.blitzStreak += 1;
+        if (state.blitzStreak > state.blitzBest) state.blitzBest = state.blitzStreak;
+        PostAudio.sfxApprove();
+        setBoothMood('ok');
+        speak('inspector', item.explain, null);
+      } else {
+        state.blitzStreak = 0;
+        state.citations += 1;
+        PostAudio.sfxCitation();
+        setBoothMood('err');
+        speak('inspector', item.explain, null);
+      }
+
+      updateHUD();
+      renderBlitz(false);
+    }
+
+    function resetBlitz() {
+      PostAudio.sfxPaper();
+      stopTimer();
+      state.blitzIdx = 0;
+      state.blitzAnswered = false;
+      state.blitzScore = 0;
+      state.blitzStreak = 0;
+      state.blitzHist = [];
+      state.blitzLeft = 15.0;
+      setBoothMood(null);
+      updateHUD();
+      renderBlitz(true);
+    }
+
+    /* =========================================================================
+       8. TABS & CONTROLS
+       ========================================================================= */
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll('.pp-tab').forEach((b) => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.getElementById('panel-shift').classList.toggle('hidden', tab !== 'shift');
+      document.getElementById('panel-blitz').classList.toggle('hidden', tab !== 'blitz');
+      document.getElementById('panel-manual').classList.toggle('hidden', tab !== 'manual');
+
+      if (tab === 'blitz') {
+        renderBlitz(true);
+      } else {
+        stopTimer();
+        if (tab === 'shift') renderCase(true);
+        else {
+          setBoothMood(null);
+          speak('inspector', 'Служебная инструкция по Теме 15: Договор о ЕАЭС (ст. 25, 28, 29, 42, 46, 51–53, 56, 72) и Союзное государство (ст. 2, 17, 20).', 'АРХИВ • СЛУЖЕБНАЯ ИНСТРУКЦИЯ');
+        }
+      }
+    }
+
+    document.querySelectorAll('.pp-tab').forEach((b) => {
+      b.addEventListener('click', () => {
+        PostAudio.autoStart();
+        PostAudio.sfxPaper();
+        switchTab(b.dataset.tab);
+      });
+    });
+
+    document.getElementById('cardDriver').addEventListener('click', () => {
+      PostAudio.autoStart();
+      PostAudio.sfxPaper();
+      speak('driver', DRIVER_TIPS[tipIdx++ % DRIVER_TIPS.length], null);
+    });
+    document.getElementById('cardInspector').addEventListener('click', () => {
+      PostAudio.autoStart();
+      PostAudio.sfxPaper();
+      speak('inspector', INSPECTOR_TIPS[tipIdx++ % INSPECTOR_TIPS.length], null);
+    });
+
+    document.getElementById('audioToggleBtn').addEventListener('click', () => PostAudio.toggle());
+    document.getElementById('volSlider').addEventListener('input', (e) => PostAudio.setVolume(Number(e.target.value) / 100));
+
+    document.getElementById('blitzTimerBtn').addEventListener('click', () => {
+      PostAudio.autoStart();
+      PostAudio.sfxPaper();
+      state.blitzTimed = !state.blitzTimed;
+      state.blitzLeft = 15.0;
+      stopTimer();
+      renderBlitz(false);
+    });
+    document.getElementById('blitzResetBtn').addEventListener('click', resetBlitz);
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      PostAudio.sfxPaper();
+      stopTimer();
+      state.caseIdx = 0;
+      state.results = {};
+      state.picks = {};
+      state.citations = 0;
+      state.blitzIdx = 0;
+      state.blitzAnswered = false;
+      state.blitzScore = 0;
+      state.blitzStreak = 0;
+      state.blitzBest = 0;
+      state.blitzHist = [];
+      state.blitzLeft = 15.0;
+      setBoothMood(null);
+      updateHUD();
+      if (state.tab === 'blitz') renderBlitz(true);
+      else renderCase(true);
+    });
+
+    // Init
+    updateHUD();
+    renderCase(true);
+  </script>
+</body>
+</html>
